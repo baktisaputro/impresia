@@ -6,6 +6,7 @@
 #   deploy/cpanel-deploy.sh setup        # sekali: database, PHP 8.4 + INI untuk cvimpresia.com saja
 #   deploy/cpanel-deploy.sh              # build dari main + unggah + pasang
 #   deploy/cpanel-deploy.sh cron-queue   # sekali: cron tiap menit untuk antrean/scheduler (idempoten)
+#   deploy/cpanel-deploy.sh mail-setup   # sekali: akun noreply@<domain> + SMTP lokal, lalu deploy dengan email uji ke akun itu
 # Akun cPanel ini juga melayani situs lain (pesantrenriyadhulquran.com, royalharamain.com): skrip hanya menyentuh
 # ~/impresia, ~/impresia-deploy, database pesm4254_impresia, dan docroot cvimpresia.com.
 set -euo pipefail
@@ -89,6 +90,8 @@ ENV
   echo "- unggah rilis $REV ($(du -h "$Z" | cut -f1))"; upload "$D" "$Z" release.zip
   echo "- unggah skrip & data"; upload "$D" "$REPO/deploy/remote-run.sh" run.sh; upload "$D" "$TMP/REV" REV; upload "$D" "$TMP/docroot" docroot
   echo "- unggah .env + admin awal (hanya dipakai saat instalasi pertama)"; upload "$D" "$TMP/env" env; upload "$D" "$TMP/adminpw" adminpw; upload "$D" "$TMP/adminemail" adminemail
+  [ -s "${ENV_SET_FILE:-/dev/null}" ] && { echo "- perubahan .env"; upload "$D" "$ENV_SET_FILE" env-set; }
+  [ -s "${MAILTEST_FILE:-/dev/null}" ] && { echo "- email uji"; upload "$D" "$MAILTEST_FILE" mailtest; }
   echo "- pasang cron sekali-jalan"; KEY=$("$CP" api2 Cron add_line minute='*' hour='*' day='*' month='*' weekday='*' command="$cron_cmd" | python3 -c "import sys,json;print(json.load(sys.stdin)['cpanelresult']['data'][0]['linekey'])")
   echo -n "- menunggu cron"; for i in $(seq 1 36); do sleep 10; echo -n .
     if "$CP" uapi Fileman/get_file_information path="$D/done-$REV" | grep -q '"type"'; then break; fi; done; echo
@@ -98,5 +101,18 @@ ENV
 cron-queue)
   if "$CP" api2 Cron listcron | grep -qF "impresia && $PHPBIN artisan schedule:run"; then echo "cron antrean sudah ada"; else
     "$CP" api2 Cron add_line minute='*' hour='*' day='*' month='*' weekday='*' command="$queue_cmd" | ok; echo "cron antrean dipasang: $queue_cmd"; fi ;;
-*) echo "Perintah: setup | deploy | cron-queue"; exit 1 ;;
+mail-setup)
+  # PHP hosting menonaktifkan mail() dan proc_open (sendmail tidak bisa dipakai): kirim lewat SMTP exim lokal.
+  MAILBOX="noreply@$DOMAIN"
+  if [ -z "${MAIL_PASSWORD:-}" ]; then
+    PW=$(openssl rand -base64 33 | tr -d '/+=' | cut -c1-28)
+    echo "- akun email $MAILBOX"; "$CP" uapi Email/add_pop email=noreply domain="$DOMAIN" password="$PW" quota=50 | ok
+    setvar MAIL_PASSWORD "$PW"; MAIL_PASSWORD="$PW"
+  else echo "- akun email $MAILBOX sudah ada"; fi
+  F=$(mktemp); M=$(mktemp); chmod 600 "$F"
+  printf '%s\n' "MAIL_MAILER=smtp" "MAIL_HOST=localhost" "MAIL_PORT=587" "MAIL_USERNAME=$MAILBOX" "MAIL_PASSWORD=$MAIL_PASSWORD" \
+    "MAIL_VERIFY_PEER=false" "MAIL_FROM_ADDRESS=$MAILBOX" > "$F"
+  echo "$MAILBOX" > "$M"
+  ENV_SET_FILE="$F" MAILTEST_FILE="$M" "$0" deploy; rm -f "$F" "$M" ;;
+*) echo "Perintah: setup | deploy | cron-queue | mail-setup"; exit 1 ;;
 esac

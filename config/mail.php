@@ -47,6 +47,9 @@ return [
             'password' => env('MAIL_PASSWORD'),
             'timeout' => null,
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
+            // Produksi mengirim lewat exim di server yang sama (localhost:587). Sertifikatnya atas nama hostname server,
+            // bukan "localhost", jadi verifikasi nama sertifikat dimatikan untuk koneksi lokal itu saja.
+            'verify_peer' => (bool) env('MAIL_VERIFY_PEER', true),
         ],
 
         'ses' => [

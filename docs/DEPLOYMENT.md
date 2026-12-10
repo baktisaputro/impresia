@@ -40,6 +40,7 @@ Situs berjalan di akun cPanel bersama (shared hosting, server LiteSpeed). Akun i
 deploy/cpanel-deploy.sh setup        # sekali: database, PHP 8.4 + INI untuk cvimpresia.com
 deploy/cpanel-deploy.sh              # deploy: hanya dari main yang bersih & sama dengan origin/main
 deploy/cpanel-deploy.sh cron-queue   # sekali: cron tiap menit untuk antrean & scheduler
+deploy/cpanel-deploy.sh mail-setup   # sekali: akun noreply@ + SMTP lokal + email uji
 ```
 
 Urutan deploy (`deploy/remote-run.sh` di server):
@@ -57,10 +58,17 @@ berkas sementara yang dihapus setelah dibaca.
 
 ## Email
 
-`MAIL_MAILER=sendmail` (exim server) dengan pengirim `noreply@cvimpresia.com`. Notifikasi pesan masuk dikirim ke
-email di Pengaturan Situs (atau `CONTACT_NOTIFY_EMAIL`). Bila notifikasi masuk folder spam, buat akun email di cPanel
-lalu ganti ke SMTP: `MAIL_MAILER=smtp`, `MAIL_HOST=mail.cvimpresia.com`, `MAIL_PORT=465`, `MAIL_SCHEME=smtps`,
-`MAIL_USERNAME`, `MAIL_PASSWORD`.
+PHP hosting menonaktifkan `mail()` dan `proc_open`, jadi `sendmail` tidak bisa dipakai. Email dikirim lewat SMTP exim di
+server yang sama: akun `noreply@cvimpresia.com`, `MAIL_HOST=localhost`, `MAIL_PORT=587`. Verifikasi nama sertifikat
+dimatikan (`MAIL_VERIFY_PEER=false`) karena sertifikat exim atas nama hostname server dan koneksinya tidak keluar dari server.
+`deploy/cpanel-deploy.sh mail-setup` membuat akun itu, mengisi `.env` produksi, lalu mengirim email uji ke akun itu sendiri.
+
+Notifikasi pesan masuk dikirim ke email di Pengaturan Situs (atau `CONTACT_NOTIFY_EMAIL`).
+
+## Scheduler tanpa proses anak
+
+`proc_open`/`exec` juga dinonaktifkan, sehingga `routes/console.php` memakai `Schedule::call` + `Artisan::call`
+(di proses yang sama) untuk antrean dan perawatan berkala. Jangan memakai `Schedule::command` atau `runInBackground`.
 
 ## Keamanan
 
