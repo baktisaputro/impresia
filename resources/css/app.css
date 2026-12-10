@@ -13,7 +13,8 @@
 
 /* Token dari docs/DESIGN.md. Rasio kontras dihitung dengan contrast-check:
    putih di brand-blue 10.86, orange-heading di putih 3.07 (hanya judul >= 24px), orange-ink di putih 4.69,
-   orange-soft di brand-blue 6.20, ink di brand-orange 6.69. Biru #003399 dan oranye #FF6600 = warna logo asli., muted di surface 5.70. */
+   orange-soft di brand-blue 6.20, ink di brand-orange 6.69, muted di surface 5.70.
+   Biru #003399 dan oranye #FF6600 = warna piksel logo asli. */
 @theme {
     --color-brand-blue: #003399;
     --color-brand-blue-dark: #002266;
