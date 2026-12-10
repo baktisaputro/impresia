@@ -10,7 +10,7 @@
                     <div class="prose-impresia mt-6 text-lg">{!! $s->body !!}</div>
                 </div>
                 @if ($s->media)
-                    <div class="viewfinder overflow-hidden rounded-card" data-reveal><x-media :media="$s->media" mode="inline" sizes="(min-width: 1024px) 560px, 100vw" class="w-full" /></div>
+                    <div class="overflow-hidden rounded-card" data-reveal><x-media :media="$s->media" mode="inline" sizes="(min-width: 1024px) 560px, 100vw" class="w-full" /></div>
                 @endif
             </section>
         @endif

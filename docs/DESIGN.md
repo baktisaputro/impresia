@@ -10,7 +10,7 @@ Biru `#003399` dan oranye `#FF6600` diambil langsung dari piksel logo di company
 | --- | --- | --- |
 | `--color-brand-blue` | `#003399` | Warna utama: tombol utama, menu aktif, label section, latar section portofolio/CTA |
 | `--color-brand-blue-dark` | `#002266` | Hover tombol biru, latar footer |
-| `--color-brand-orange` | `#FF6600` | Aksen grafis: ikon, bar progres, tombol oranye, garis bidik |
+| `--color-brand-orange` | `#FF6600` | Aksen grafis: ikon, bar progres, tombol oranye, tanda siku label section |
 | `--color-orange-heading` | `#FD6000` | Kata sorot di judul besar (≥ 24 px) di atas putih; tampak sama dengan `#FF6600` tetapi lolos 3:1 |
 | `--color-white` | `#FFFFFF` | Latar utama, teks di atas biru/foto |
 | `--color-surface` | `#F4F5F7` | Kartu fitur |

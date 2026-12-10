@@ -54,7 +54,7 @@
     <main class="container-site">
         @php $hero = $main ?? $cover; @endphp
         @if ($hero && ($hero->previewUrl() || $hero->isVideo()))
-            <div class="viewfinder mt-6 overflow-hidden rounded-card bg-ink sm:mt-8">
+            <div class="mt-6 overflow-hidden rounded-card bg-ink sm:mt-8">
                 <x-media :media="$hero" mode="inline" :priority="$hero->isImage()" sizes="(min-width: 1280px) 1232px, 100vw" class="w-full" :width="1600" />
             </div>
         @endif
