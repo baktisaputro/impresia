@@ -193,6 +193,9 @@
 @media (prefers-reduced-motion: no-preference) {
     .marquee-track {
         animation: marquee 40s linear infinite;
+        /* Lapisan GPU sendiri: animasi tidak memicu layout/paint ulang halaman tiap frame. */
+        will-change: transform;
+        contain: layout paint;
     }
 
     .marquee-track.is-paused,
