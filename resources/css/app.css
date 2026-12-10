@@ -119,6 +119,15 @@
         @apply inline-flex items-center gap-2 text-sm font-semibold text-orange-ink;
     }
 
+    /* Kata sorot di judul (hanya judul >= 24px: oranye 3.05:1 di putih; di latar biru pakai orange-soft 4.81:1). */
+    .accent {
+        color: var(--color-brand-orange);
+    }
+
+    .on-dark .accent {
+        color: var(--color-orange-soft);
+    }
+
     .on-dark .section-label {
         @apply text-orange-soft;
     }
@@ -134,7 +143,6 @@
         position: absolute;
         width: 1.75rem;
         height: 1.75rem;
-        border-color: var(--color-brand-orange);
         pointer-events: none;
         z-index: 2;
     }
@@ -142,15 +150,15 @@
     .viewfinder::before {
         top: 0.75rem;
         left: 0.75rem;
-        border-top: 3px solid;
-        border-left: 3px solid;
+        border-top: 3px solid var(--color-brand-orange);
+        border-left: 3px solid var(--color-brand-orange);
     }
 
     .viewfinder::after {
         right: 0.75rem;
         bottom: 0.75rem;
-        border-right: 3px solid;
-        border-bottom: 3px solid;
+        border-right: 3px solid var(--color-brand-orange);
+        border-bottom: 3px solid var(--color-brand-orange);
     }
 
     .prose-impresia {
@@ -178,6 +186,36 @@
     .prose-impresia h2,
     .prose-impresia h3 {
         @apply mt-8 mb-3 font-semibold;
+    }
+}
+
+/* Marquee klien: berjalan hanya bila gerak tidak dikurangi; tombol Jeda menghentikannya. */
+@media (prefers-reduced-motion: no-preference) {
+    .marquee-track {
+        animation: marquee 40s linear infinite;
+    }
+
+    .marquee-track.is-paused,
+    .marquee-track:hover {
+        animation-play-state: paused;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        width: auto;
+        flex-wrap: wrap;
+        padding-inline: 1rem;
+    }
+
+    .marquee-track > [aria-hidden='true'] {
+        display: none;
+    }
+}
+
+@keyframes marquee {
+    to {
+        transform: translateX(calc(-50% - 0.5rem));
     }
 }
 

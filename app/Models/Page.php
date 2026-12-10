@@ -37,6 +37,6 @@ class Page extends Model
         return $this->sections()->visible()->with([
             'media.poster',
             'items' => fn ($q) => $q->visible()->ordered()->with('media.poster'),
-        ])->get()->keyBy('key');
+        ])->get()->keyBy('key')->toBase();
     }
 }
