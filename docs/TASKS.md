@@ -12,13 +12,13 @@ Kerjakan berurutan. Centang `[x]` saat selesai dan commit per tugas (pesan commi
 
 ## Fase 1 — Data & domain
 
-- [ ] Migrasi + model + factory untuk semua tabel di PRD §5 (`media`, `pages`, `sections`, `section_items`, `categories`, `projects`, `project_media`, `project_progress`, `progress_updates`, `services`, `clients`, `testimonials`, `messages`, `settings`; tambah `role` di `users`).
-- [ ] Trait `HasVisibility` (scope `visible()`), `Sortable` (scope `ordered()`), enum `ProjectStatus` (draft, ongoing, completed), `ProgressStage`, `MediaType`, `UserRole`, `MessageStatus`.
-- [ ] Service `SettingsRepository` (cache, helper `setting('contact.whatsapp')`).
-- [ ] Service `MediaService`: simpan upload, validasi MIME, buat varian WebP 400/800/1600 via job antrian, parse URL YouTube/Vimeo → embed URL + thumbnail.
-- [ ] Sanitasi SVG (tolak `<script>`, event handler) dan rich text (purifier) saat simpan.
-- [ ] Seeder: admin dari `.env`, pages + sections default, konten dari `docs/CONTENT.md`, kategori, layanan, klien, 10 proyek pengalaman (status completed, tanpa media), 2 proyek ongoing contoh.
-- [ ] Tes unit untuk scope, MediaService (parse embed), sanitasi.
+- [x] Migrasi + model + factory untuk semua tabel di PRD §5 (`media`, `pages`, `sections`, `section_items`, `categories`, `projects`, `project_media`, `project_progress`, `progress_updates`, `services`, `clients`, `testimonials`, `messages`, `settings`; tambah `role` di `users`).
+- [x] Trait `HasVisibility` (scope `visible()`), `Sortable` (scope `ordered()`), enum `ProjectStatus` (draft, ongoing, completed), `ProgressStage`, `MediaType`, `UserRole`, `MessageStatus`.
+- [x] Service `SettingsRepository` (cache, helper `setting('contact.whatsapp')`).
+- [x] Service `MediaService`: simpan upload, validasi MIME, buat varian WebP 400/800/1600 via job antrian, parse URL YouTube/Vimeo → embed URL + thumbnail.
+- [x] Sanitasi SVG (tolak `<script>`, event handler) dan rich text (purifier) saat simpan.
+- [x] Seeder: admin dari `.env`, pages + sections default, konten dari `docs/CONTENT.md`, kategori, layanan, klien, 10 proyek pengalaman (status completed, tanpa media), 2 proyek ongoing contoh.
+- [x] Tes unit untuk scope, MediaService (parse embed), sanitasi.
 
 ## Fase 2 — Situs publik
 
