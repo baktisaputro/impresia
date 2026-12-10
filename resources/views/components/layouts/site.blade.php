@@ -41,7 +41,7 @@
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:locale" content="id_ID">
     @if ($og)<meta property="og:image" content="{{ $og }}"><meta name="twitter:card" content="summary_large_image">@endif
-    <meta name="theme-color" content="#0047ab">
+    <meta name="theme-color" content="#003399">
     @if ($favicon)
         <link rel="icon" href="{{ $favicon }}">
     @else

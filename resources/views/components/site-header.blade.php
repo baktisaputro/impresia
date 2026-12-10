@@ -8,7 +8,7 @@
 <header class="relative z-20" x-data="{ open() { $refs.menu.showModal() }, close() { $refs.menu.close() } }">
     <div class="flex items-center justify-between gap-4 px-4 pt-4 sm:px-6 sm:pt-5 lg:px-8">
         <a href="{{ route('home') }}" class="inline-flex min-h-11 items-center" aria-label="{{ $name }}, {{ __('ke beranda') }}">
-            <img src="{{ $logo }}" alt="{{ $name }}" width="176" height="38" class="h-8 w-auto sm:h-9">
+            <img src="{{ $logo }}" alt="{{ $name }}" width="165" height="36" class="h-8 w-auto sm:h-9">
         </a>
 
         <nav aria-label="{{ __('Menu utama') }}" class="hidden lg:block">
@@ -38,7 +38,7 @@
         class="m-0 ml-auto h-dvh max-h-none w-[min(100vw,24rem)] max-w-none bg-white p-0 text-ink backdrop:bg-ink/60 lg:hidden">
         <div class="flex h-full flex-col p-5">
             <div class="flex items-center justify-between">
-                <img src="{{ $repo->logoUrl(false) }}" alt="{{ $name }}" width="176" height="38" class="h-8 w-auto">
+                <img src="{{ $repo->logoUrl(false) }}" alt="{{ $name }}" width="165" height="36" class="h-8 w-auto">
                 <button type="button" @click="close()" class="btn bg-surface text-ink hover:bg-line">
                     <x-glyph name="close" class="size-5" /> {{ __('Tutup') }}
                 </button>

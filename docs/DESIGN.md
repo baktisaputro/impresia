@@ -4,13 +4,14 @@ Tata letak mengikuti `docs/reference/design-reference.jpg`. **Warna memakai bran
 
 ## Warna
 
-Kode warna masih perkiraan dari company profile; ganti dengan nilai dari file logo asli setelah tersedia (cukup ubah token di `resources/css/app.css`).
+Biru `#003399` dan oranye `#FF6600` diambil langsung dari piksel logo di company profile (lihat bagian Logo). Token ada di `resources/css/app.css`.
 
 | Token | Hex | Pemakaian |
 | --- | --- | --- |
-| `--color-brand-blue` | `#0047AB` | Warna utama: tombol utama, menu aktif, label section, latar section portofolio/CTA |
-| `--color-brand-blue-dark` | `#00337A` | Hover tombol biru, latar footer |
-| `--color-brand-orange` | `#F26B1D` | Aksen: kata sorot di judul, ikon, bar progres, titik label, hover |
+| `--color-brand-blue` | `#003399` | Warna utama: tombol utama, menu aktif, label section, latar section portofolio/CTA |
+| `--color-brand-blue-dark` | `#002266` | Hover tombol biru, latar footer |
+| `--color-brand-orange` | `#FF6600` | Aksen grafis: ikon, bar progres, tombol oranye, garis bidik |
+| `--color-orange-heading` | `#FD6000` | Kata sorot di judul besar (≥ 24 px) di atas putih; tampak sama dengan `#FF6600` tetapi lolos 3:1 |
 | `--color-white` | `#FFFFFF` | Latar utama, teks di atas biru/foto |
 | `--color-surface` | `#F4F5F7` | Kartu fitur |
 | `--color-ink` | `#0B0B0F` | Teks utama, overlay hero (opacity 40–60%) |
@@ -22,9 +23,10 @@ Contoh Tailwind 4 di `resources/css/app.css`:
 @import "tailwindcss";
 
 @theme {
-  --color-brand-blue: #0047AB;
-  --color-brand-blue-dark: #00337A;
-  --color-brand-orange: #F26B1D;
+  --color-brand-blue: #003399;
+  --color-brand-blue-dark: #002266;
+  --color-brand-orange: #FF6600;
+  --color-orange-heading: #FD6000;
   --color-surface: #F4F5F7;
   --color-ink: #0B0B0F;
   --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
@@ -67,5 +69,23 @@ Contoh Tailwind 4 di `resources/css/app.css`:
 
 ## Aksesibilitas
 
-- Kontras teks putih di atas biru `#0047AB` lolos AA. Teks oranye di atas putih **hanya untuk judul besar** (≥ 24 px); jangan untuk teks kecil.
+- Kontras teks putih di atas biru `#003399` 10.9:1 (AAA). Teks oranye di atas putih **hanya untuk judul besar** (≥ 24 px); jangan untuk teks kecil.
 - Fokus terlihat (ring oranye), semua ikon tombol punya `aria-label`.
+
+## Logo
+
+Logo di-trace ke vektor dari company profile (gambar logo halaman sampul, 320 px). Bentuk ikon berupa poligon lurus, warna diambil dari piksel. Teks dibuat ulang dengan Liberation Sans Bold Italic (dikonversi ke path, jadi tidak butuh font terpasang). Ganti dengan file vektor resmi bila owner mengirimkannya.
+
+Semua file ada di `public/images/brand/`:
+
+| File | Pakai untuk |
+| --- | --- |
+| `impresia-logo-horizontal.svg` / `.png` | Navbar dan header di latar terang (fallback `logoUrl()`) |
+| `impresia-logo-horizontal-white.svg` / `.png` | Navbar, footer, halaman error di latar biru/gelap |
+| `impresia-logo.svg` / `.png` | Logo asli bertumpuk (ikon + nama di bawah), latar terang |
+| `impresia-logo-white.svg` / `.png` | Logo bertumpuk putih polos (seperti sampul belakang company profile) |
+| `impresia-logo-on-blue.svg` / `.png` | Logo bertumpuk di atas biru: oranye tetap, biru jadi putih |
+| `impresia-mark.svg` / `.png`, `impresia-mark-white.svg` | Ikon saja |
+| `impresia-icon.svg`, `icon-192.png`, `icon-512.png`, `favicon-16/32/48.png` | Ikon persegi (PWA, favicon) |
+
+`public/favicon.ico` (16–256 px), `public/favicon.svg`, dan `public/apple-touch-icon.png` memakai ikon yang sama. Logo dan favicon tetap bisa diganti dari Pengaturan Situs.

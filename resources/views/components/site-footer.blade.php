@@ -6,7 +6,7 @@
 <footer class="on-dark mt-24 bg-brand-blue-dark text-white sm:mt-32">
     <div class="container-site grid gap-12 py-14 lg:grid-cols-[1.3fr_1fr_1fr] lg:py-20">
         <div class="max-w-md">
-            <img src="{{ $repo->logoUrl(true) }}" alt="{{ setting('site.name', 'Impresia') }}" width="176" height="38" class="h-9 w-auto" loading="lazy">
+            <img src="{{ $repo->logoUrl(true) }}" alt="{{ setting('site.name', 'Impresia') }}" width="165" height="36" class="h-9 w-auto" loading="lazy">
             <p class="mt-5 text-on-blue">{{ setting('site.legal_name') }}. {{ setting('site.tagline') }}.</p>
             @if ($wa)
                 <a href="{{ $wa }}" target="_blank" rel="noopener" class="btn-accent mt-6"><x-glyph name="whatsapp" class="size-5" /> {{ __('Konsultasi via WhatsApp') }}</a>

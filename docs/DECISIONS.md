@@ -23,7 +23,7 @@ Situs portofolio rumah produksi video untuk calon klien instansi pemerintah dan 
 
 | Keputusan | Alasan |
 | --- | --- |
-| Biru `#0047AB` utama, oranye `#F26B1D` aksen, putih latar | Warna logo dan company profile Impresia (DESIGN.md). |
+| Biru `#003399` utama, oranye `#FF6600` aksen, putih latar | Warna persis dari piksel logo Impresia (DESIGN.md). Teks sorot di putih memakai `#FD6000` agar lolos 3:1. |
 | Oranye teks kecil = `#C2510F`, oranye di atas biru = `#FFB37A` | Oranye brand hanya 3.05:1 di putih dan 2.77:1 di biru; varian ini lolos AA (4.69 dan 4.81). |
 | Tema terang tetap, tanpa toggle gelap | Putih adalah salah satu dari tiga warna brand; momen gelap sudah ada di hero dan pita portofolio biru. |
 | Poppins 600/700 untuk judul | Sans geometris tebal yang dekat dengan referensi; cocok untuk judul hero besar. |

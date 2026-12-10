@@ -35,17 +35,17 @@ class AdminPanelProvider extends PanelProvider
             ->multiFactorAuthentication([AppAuthentication::make()->recoverable()])
             ->passwordReset()
             ->brandName('Impresia')
-            ->brandLogo(fn () => asset('images/logo-placeholder.svg'))
-            ->darkModeBrandLogo(fn () => asset('images/logo-placeholder-light.svg'))
+            ->brandLogo(fn () => asset('images/brand/impresia-logo-horizontal.svg'))
+            ->darkModeBrandLogo(fn () => asset('images/brand/impresia-logo-horizontal-white.svg'))
             ->brandLogoHeight('2.25rem')
             ->favicon(asset('favicon.svg'))
             // Biru brand sebagai warna utama panel (docs/DESIGN.md); oranye untuk peringatan/aksen.
             ->colors([
-                // Skala manual: shade 600 = #0047AB (biru brand) agar tombol utama berwarna brand dengan teks putih (kontras 8.4:1).
+                // Skala manual: shade 600 = #003399 (biru logo) agar tombol utama berwarna brand dengan teks putih (kontras 10.9:1).
                 // Color::hex() menghasilkan skala yang shade 600-nya jauh lebih terang dari warna brand, sehingga tombol tampil pucat.
-                'primary' => [50 => '#EEF4FC', 100 => '#D9E6F8', 200 => '#B3CCF0', 300 => '#7FA8E3', 400 => '#3F7AD0', 500 => '#1A5DBE',
-                    600 => '#0047AB', 700 => '#00398C', 800 => '#00337A', 900 => '#002A63', 950 => '#001A40'],
-                'warning' => Color::hex('#F26B1D'),
+                'primary' => [50 => '#EEF2FB', 100 => '#D6E0F5', 200 => '#ADC1EB', 300 => '#7596D9', 400 => '#3D6AC4', 500 => '#1A4DAF',
+                    600 => '#003399', 700 => '#002B80', 800 => '#002266', 900 => '#001A4D', 950 => '#001033'],
+                'warning' => Color::hex('#FF6600'),
                 'gray' => Color::Slate,
             ])
             ->font('Inter', url: asset('css/admin.css'), provider: LocalFontProvider::class)
