@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Enums\UserRole;
 use App\Models\User;
+use App\Support\ContentCache;
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;
 
@@ -43,6 +44,13 @@ class InstallCommand extends Command
                 return $this->callSilently('optimize') === 0 && $this->callSilently('filament:optimize') === 0;
             });
         }
+
+        // HTML halaman publik yang tersimpan merujuk aset dan markup rilis lama; kosongkan di setiap deploy.
+        $this->components->task('Kosongkan cache halaman publik', function () {
+            ContentCache::flush();
+
+            return true;
+        });
 
         $this->components->info('Selesai. Panel admin: '.url('/admin'));
 

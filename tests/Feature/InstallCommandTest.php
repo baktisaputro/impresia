@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Page;
 use App\Models\User;
+use App\Support\ContentCache;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -61,5 +62,16 @@ class InstallCommandTest extends TestCase
     {
         config(['mail.default' => 'array']);
         $this->artisan('impresia:mail-test', ['to' => 'noreply@cvimpresia.com'])->assertSuccessful();
+    }
+
+    public function test_install_empties_public_page_cache(): void
+    {
+        // Seperti deploy ulang di produksi: konten sudah ada, jadi seeder tidak membuat apa pun (tanpa observer yang mengosongkan cache).
+        $this->artisan('impresia:install', ['--no-cache' => true])->assertSuccessful();
+        ContentCache::store()->put('page:uji', '<html>rilis lama</html>', now()->addDay());
+
+        $this->artisan('impresia:install', ['--no-cache' => true])->assertSuccessful();
+
+        $this->assertNull(ContentCache::store()->get('page:uji'));
     }
 }
