@@ -22,16 +22,16 @@ Kerjakan berurutan. Centang `[x]` saat selesai dan commit per tugas (pesan commi
 
 ## Fase 2 — Situs publik
 
-- [ ] Layout: navbar pil, footer, tombol WhatsApp mengambang, meta SEO + Open Graph, schema.org `Organization`.
-- [ ] Komponen Blade: `x-media` (img srcset / video / embed), `x-section-label`, `x-button`, `x-progress-bar`, `x-project-card`, `x-stat-card`.
-- [ ] Home: 10 section sesuai PRD §3, urutan & visibilitas dari DB.
-- [ ] About, Services, Portfolio (grid + filter kategori/status via query string, tanpa SPA), detail proyek `/portfolio/{slug}` (galeri, linimasa progres, proyek terkait, `VideoObject`).
-- [ ] Contact: form + validasi + honeypot + rate limit (5/jam/IP) + Turnstile opsional, simpan ke `messages`, kirim email notifikasi via queue.
-- [ ] Halaman Kebijakan Privasi, 404, 500 bermerek.
-- [ ] `sitemap.xml` (route sendiri, cache) dan `robots.txt`.
-- [ ] Cache halaman publik; invalidasi otomatis saat model konten disimpan (observer).
-- [ ] Animasi scroll ringan, `prefers-reduced-motion`, video hero hanya di layar ≥ 768 px.
-- [ ] Feature test: semua halaman 200, item `is_visible=false` tidak tampil, proyek draft 404, form kontak tersimpan.
+- [x] Layout: navbar pil, footer, tombol WhatsApp mengambang, meta SEO + Open Graph, schema.org `Organization`.
+- [x] Komponen Blade: `x-media` (img srcset / video / embed), `x-section-label`, `x-button`, `x-progress-bar`, `x-project-card`, `x-stat-card`. (Tombol jadi `x-buttons`, kartu statistik menyatu di `home/hero`.)
+- [x] Home: 10 section sesuai PRD §3, urutan & visibilitas dari DB.
+- [x] About, Services, Portfolio (grid + filter kategori/status via query string, tanpa SPA), detail proyek `/portfolio/{slug}` (galeri, linimasa progres, proyek terkait, `VideoObject`).
+- [x] Contact: form + validasi + honeypot + rate limit (5/jam/IP) + Turnstile opsional, simpan ke `messages`, kirim email notifikasi via queue.
+- [x] Halaman Kebijakan Privasi, 404, 500 bermerek.
+- [x] `sitemap.xml` (route sendiri, cache) dan `robots.txt`.
+- [x] Cache halaman publik; invalidasi otomatis saat model konten disimpan (observer).
+- [x] Animasi scroll ringan, `prefers-reduced-motion`, video hero hanya di layar ≥ 768 px.
+- [x] Feature test: semua halaman 200, item `is_visible=false` tidak tampil, proyek draft 404, form kontak tersimpan.
 
 ## Fase 3 — Panel admin (Filament)
 
