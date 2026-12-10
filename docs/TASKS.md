@@ -51,8 +51,10 @@ Kerjakan berurutan. Centang `[x]` saat selesai dan commit per tugas (pesan commi
 
 ## Fase 4 — QA & siap deploy
 
-- [ ] Lighthouse mobile ≥ 85 di Home, Portfolio, detail proyek; perbaiki LCP/CLS.
-- [ ] Uji responsif 360, 768, 1024, 1440 px.
+- [x] Lighthouse mobile ≥ 85 di Home, Portfolio, detail proyek; perbaiki LCP/CLS.
+  Diukur 10 Des 2026 (Lighthouse 12, mobile): produksi Beranda, Portofolio, Layanan, Kontak = Performa 100, Aksesibilitas 100, Praktik Terbaik 100, SEO 100 (Beranda LCP 1,1 dtk, CLS 0,019, TBT 40 md, setelah blur kartu statistik dihapus; sebelumnya 59). Detail proyek diukur di server lokal (belum ada proyek tayang di produksi): 94/100/100/100, tanpa gzip/cache lokal.
+- [x] Uji responsif 360, 768, 1024, 1440 px.
+  Produksi, 7 halaman × 4 lebar: tidak ada overflow horizontal, tidak ada target sentuh < 44 px, tanpa error console.
 - [x] Cek keamanan: upload file `.php` disamarkan ditolak, `storage` tidak mengeksekusi PHP (`.htaccess`), header keamanan.
 - [x] `public/.htaccess` + `storage/app/public/.htaccess` siap cPanel.
 - [x] Command `php artisan impresia:install` (migrate, seed admin, storage:link, cache) untuk server.
