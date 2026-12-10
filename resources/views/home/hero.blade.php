@@ -19,7 +19,7 @@
         <x-site-header />
 
         <div id="konten" class="container-site mt-auto grid gap-10 pt-16 pb-10 sm:pb-14 lg:grid-cols-[1fr_17rem] lg:items-end lg:gap-12">
-            <div data-reveal>
+            <div>
                 <h1 class="font-display text-[clamp(3.5rem,10vw,9rem)] leading-[0.9] font-semibold tracking-[-0.03em] break-words">
                     {!! \App\Support\Links::accent($section?->title ?: setting('site.name', 'Impresia')) !!}
                 </h1>
@@ -44,7 +44,7 @@
             </div>
 
             @if ($statItems->isNotEmpty() || $reel)
-                <div class="grid grid-cols-2 gap-3 lg:grid-cols-1" data-reveal>
+                <div class="grid grid-cols-2 gap-3 lg:grid-cols-1">
                     @foreach ($statItems as $item)
                         {{-- Glass hanya di sini: satu-satunya kartu yang duduk di atas foto (dosis R-10). --}}
                         <div class="flex items-start justify-between gap-3 rounded-2xl border border-white/20 bg-white/10 p-4 lg:items-center">

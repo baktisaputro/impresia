@@ -38,6 +38,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 use UnitEnum;
 
@@ -122,6 +123,8 @@ class ProjectResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            // Satu query per relasi, bukan per baris (klien, sampul, media utama, progres).
+            ->modifyQueryUsing(fn (Builder $query) => $query->with(['client', 'cover', 'mainMedia', 'progress', 'category']))
             ->reorderable('sort_order')->defaultSort('sort_order')
             ->columns([
                 ImageColumn::make('cover')->label('')->getStateUsing(fn (Project $r) => $r->cardMedia()?->previewUrl(400))->imageHeight(44)->imageWidth(66)
