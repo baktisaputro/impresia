@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" role="img" aria-label="Impresia">
+  <!-- Varian untuk latar gelap/biru. Placeholder sampai logo asli tersedia. -->
+  <path d="M4 16V4h12M44 32v12H32" fill="none" stroke="#FFB37A" stroke-width="4" stroke-linecap="square"/>
+  <text x="56" y="33" font-family="Poppins, ui-sans-serif, system-ui, sans-serif" font-size="25" font-weight="700" letter-spacing="1" fill="#FFFFFF">IMPRESIA</text>
+  <rect x="14" y="14" width="20" height="20" rx="3" fill="#FFFFFF"/>
+  <path d="M21 19.5v9l7.5-4.5z" fill="#0047AB"/>
+</svg>
