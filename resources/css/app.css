@@ -1,9 +1,207 @@
 @import 'tailwindcss';
 
+/* Font self-hosted (subset latin saja, agar ringan di 4G). Poppins = judul geometris tebal seperti referensi;
+   Inter = teks isi yang tetap terbaca di ukuran kecil. */
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-700.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/* Token dari docs/DESIGN.md. Rasio kontras dihitung dengan contrast-check:
+   putih di brand-blue 8.44, oranye di putih 3.05 (hanya judul >= 24px), orange-ink di putih 4.69,
+   orange-soft di brand-blue 4.81, muted di surface 5.70. */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-brand-blue: #0047ab;
+    --color-brand-blue-dark: #00337a;
+    --color-brand-orange: #f26b1d;
+    --color-orange-ink: #c2510f;
+    --color-orange-soft: #ffb37a;
+    --color-surface: #f4f5f7;
+    --color-ink: #0b0b0f;
+    --color-muted: #5a6170;
+    --color-on-blue: #d7deea;
+    --color-line: #e3e6ec;
+
+    --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --radius-card: 1.5rem;
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        scroll-padding-top: 6rem;
+    }
+
+    body {
+        @apply bg-white font-sans text-ink antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-display;
+        text-wrap: balance;
+    }
+
+    /* R-39: semua kontrol aktif menunjukkan kursor tangan; yang nonaktif tidak. */
+    a[href],
+    button:not(:disabled),
+    summary,
+    select,
+    label[for],
+    [role='button'],
+    [role='tab'],
+    input[type='checkbox'],
+    input[type='radio'] {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    [aria-disabled='true'] {
+        cursor: not-allowed;
+    }
+
+    /* R-32: cincin fokus biru di latar terang (8.44:1), putih di latar biru/gelap (lihat .on-dark). */
+    :focus-visible {
+        outline: 3px solid var(--color-brand-blue);
+        outline-offset: 3px;
+        border-radius: 0.5rem;
+    }
+
+    .on-dark :focus-visible {
+        outline-color: #fff;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+/* Tombol: pil hanya untuk tombol (keputusan owner 2026-12-10). Utama = biru, sekunder = garis. */
+@utility btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[0.95rem] font-semibold transition-colors duration-150 select-none;
+}
+
+@layer components {
+    .container-site {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6;
+    }
+
+    .btn-primary {
+        @apply btn bg-brand-blue text-white hover:bg-brand-blue-dark active:bg-ink;
+    }
+
+    .btn-accent {
+        @apply btn bg-brand-orange text-ink hover:bg-orange-soft active:bg-orange-ink active:text-white;
+    }
+
+    .btn-light {
+        @apply btn bg-white text-ink hover:bg-surface active:bg-line;
+    }
+
+    .btn-outline {
+        @apply btn border-2 border-current bg-transparent hover:bg-ink/5 active:bg-ink/10;
+    }
+
+    .on-dark .btn-outline {
+        @apply text-white hover:bg-white/10 active:bg-white/20;
+    }
+
+    /* Label section: teks kecil oranye tua + garis bidik (motif jendela bidik), tanpa pil/titik. */
+    .section-label {
+        @apply inline-flex items-center gap-2 text-sm font-semibold text-orange-ink;
+    }
+
+    .on-dark .section-label {
+        @apply text-orange-soft;
+    }
+
+    /* Motif identitas: sudut jendela bidik kamera di bingkai media unggulan. */
+    .viewfinder {
+        position: relative;
+    }
+
+    .viewfinder::before,
+    .viewfinder::after {
+        content: '';
+        position: absolute;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-color: var(--color-brand-orange);
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .viewfinder::before {
+        top: 0.75rem;
+        left: 0.75rem;
+        border-top: 3px solid;
+        border-left: 3px solid;
+    }
+
+    .viewfinder::after {
+        right: 0.75rem;
+        bottom: 0.75rem;
+        border-right: 3px solid;
+        border-bottom: 3px solid;
+    }
+
+    .prose-impresia {
+        @apply max-w-none text-[1.0625rem] leading-relaxed text-ink;
+    }
+
+    .prose-impresia p,
+    .prose-impresia ul,
+    .prose-impresia ol {
+        @apply mb-4;
+    }
+
+    .prose-impresia ul {
+        @apply list-disc pl-6;
+    }
+
+    .prose-impresia ol {
+        @apply list-decimal pl-6;
+    }
+
+    .prose-impresia a {
+        @apply font-medium text-brand-blue underline underline-offset-2;
+    }
+
+    .prose-impresia h2,
+    .prose-impresia h3 {
+        @apply mt-8 mb-3 font-semibold;
+    }
+}
+
+/* Gerak (MOTION 2): muncul saat masuk layar, hanya bila pengguna tidak meminta gerak dikurangi. */
+@media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+            opacity 0.6s ease,
+            transform 0.6s ease;
+    }
+
+    [data-reveal].is-visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    .media-zoom img {
+        transition: transform 0.5s ease;
+    }
+
+    .media-zoom:hover img,
+    .media-zoom:focus-within img {
+        transform: scale(1.04);
+    }
 }

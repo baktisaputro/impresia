@@ -6,14 +6,14 @@ Repo ini adalah website portofolio **CV Impresia Adiyatama Mandiri** (produksi v
 
 1. `docs/PRD.md` — kebutuhan produk lengkap (sumber kebenaran).
 2. `docs/TASKS.md` — urutan pengerjaan per fase dengan checklist. Kerjakan berurutan, centang `[x]` saat selesai, commit per tugas.
-3. `docs/DESIGN.md` + `docs/reference/design-reference.jpg` — sistem desain dan referensi visual.
+3. `docs/DESIGN.md` + `docs/reference/design-reference.jpg` — sistem desain dan referensi visual. Keputusan yang menyesuaikannya ada di `docs/DECISIONS.md`.
 4. `docs/CONTENT.md` — konten awal untuk seeder.
 5. `docs/DEPLOYMENT.md` — batasan dan cara deploy ke cPanel.
 
 ## Stack (versi terkunci di composer.json / package.json)
 
 - PHP ^8.3, **Laravel 13**, **Filament 5** (panel admin di `/admin`)
-- Blade + **Tailwind CSS 4** (via `@tailwindcss/vite`) + Alpine.js, Swiper, GLightbox
+- Blade + **Tailwind CSS 4** (via `@tailwindcss/vite`) + Alpine.js. Slider = CSS scroll-snap, lightbox = `<dialog>` bawaan (tanpa Swiper/GLightbox, lihat `docs/DECISIONS.md`)
 - `intervention/image-laravel` (resize/WebP), `spatie/laravel-activitylog` (log aktivitas), `mews/purifier` (sanitasi rich text)
 - DB: SQLite untuk dev, MySQL/MariaDB di produksi. Kode harus jalan di keduanya (hindari fitur khusus satu DB).
 
