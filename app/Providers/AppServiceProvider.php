@@ -2,7 +2,24 @@
 
 namespace App\Providers;
 
+use App\Models\Category;
+use App\Models\Client;
+use App\Models\Media;
+use App\Models\Page;
+use App\Models\ProgressUpdate;
+use App\Models\Project;
+use App\Models\ProjectMedia;
+use App\Models\ProjectProgress;
+use App\Models\Section;
+use App\Models\SectionItem;
+use App\Models\Service;
+use App\Models\Setting;
+use App\Models\Testimonial;
+use App\Observers\ContentObserver;
 use App\Support\SettingsRepository;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -14,6 +31,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        //
+        foreach ([Media::class, Page::class, Section::class, SectionItem::class, Category::class, Client::class, Project::class,
+            ProjectMedia::class, ProjectProgress::class, ProgressUpdate::class, Service::class, Testimonial::class, Setting::class] as $model) {
+            $model::observe(ContentObserver::class);
+        }
+
+        // Formulir kontak: 5 pesan per jam per IP (PRD §3 Contact).
+        RateLimiter::for('contact', fn (Request $request) => Limit::perHour(config('impresia.contact_rate_per_hour'))->by($request->ip()));
     }
 }
