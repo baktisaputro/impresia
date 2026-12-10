@@ -31,6 +31,16 @@ return [
             'AutoFormat.AutoParagraph' => true,
             'AutoFormat.RemoveEmpty' => true,
         ],
+        // Rich text dari admin (deskripsi section, isi portofolio, layanan): tanpa style inline, tanpa gambar/iframe.
+        'impresia' => [
+            'HTML.Doctype' => 'HTML 4.01 Transitional',
+            'HTML.Allowed' => 'p,br,b,strong,i,em,u,s,a[href|title|target|rel],ul,ol,li,h2,h3,h4,blockquote',
+            'HTML.TargetBlank' => true,
+            'HTML.Nofollow' => false,
+            'URI.AllowedSchemes' => ['http' => true, 'https' => true, 'mailto' => true, 'tel' => true],
+            'AutoFormat.AutoParagraph' => false,
+            'AutoFormat.RemoveEmpty' => true,
+        ],
         'test' => [
             'Attr.EnableID' => 'true',
         ],

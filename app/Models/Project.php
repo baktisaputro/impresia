@@ -6,6 +6,7 @@ use App\Enums\ProgressStage;
 use App\Enums\ProjectStatus;
 use App\Models\Concerns\HasVisibility;
 use App\Models\Concerns\LogsContentActivity;
+use App\Models\Concerns\SanitizesRichText;
 use App\Models\Concerns\Sortable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,7 +18,10 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Project extends Model
 {
-    use HasFactory, HasVisibility, LogsContentActivity, Sortable;
+    use HasFactory, HasVisibility, LogsContentActivity, SanitizesRichText, Sortable;
+
+    /** @var array<int, string> */
+    protected array $richText = ['body', 'scope', 'credits'];
 
     protected $fillable = [
         'title', 'slug', 'client_id', 'category_id', 'year', 'summary', 'body', 'scope', 'credits',
