@@ -4,11 +4,11 @@ Kerjakan berurutan. Centang `[x]` saat selesai dan commit per tugas (pesan commi
 
 ## Fase 0 — Setup
 
-- [ ] `composer install`, `npm install`, `.env`, `key:generate`, SQLite dev.
-- [ ] `php artisan filament:install --panels` (panel id `admin`, path `/admin`), warna primer panel = biru brand, logo dari Settings (fallback placeholder).
-- [ ] Locale `id`, timezone `Asia/Jakarta` di `config/app.php`.
-- [ ] Buat `public/images/logo-placeholder.svg` (teks "IMPRESIA" biru + aksen oranye) dan favicon sementara.
-- [ ] Pasang Tailwind 4 theme token sesuai `docs/DESIGN.md` di `resources/css/app.css`; Alpine, Swiper, GLightbox, font Poppins/Inter (self-hosted via @fontsource) di `resources/js/app.js`.
+- [x] `composer install`, `npm install`, `.env`, `key:generate`, SQLite dev.
+- [x] `php artisan filament:install --panels` (panel id `admin`, path `/admin`), warna primer panel = biru brand, logo dari Settings (fallback placeholder).
+- [x] Locale `id`, timezone `Asia/Jakarta` di `config/app.php`.
+- [x] Buat `public/images/logo-placeholder.svg` (teks "IMPRESIA" biru + aksen oranye) dan favicon sementara.
+- [x] Pasang Tailwind 4 theme token sesuai `docs/DESIGN.md` di `resources/css/app.css`; Alpine (slider scroll-snap + `<dialog>` menggantikan Swiper/GLightbox), font Poppins/Inter self-hosted via @fontsource.
 
 ## Fase 1 — Data & domain
 
