@@ -35,19 +35,19 @@ Kerjakan berurutan. Centang `[x]` saat selesai dan commit per tugas (pesan commi
 
 ## Fase 3 — Panel admin (Filament)
 
-- [ ] Peran & policy: `super_admin` semua; `editor` tanpa Users, Settings, Activity Log.
-- [ ] Rate limit login (5 / 15 menit), 2FA opsional untuk super_admin (fitur MFA Filament).
-- [ ] Dashboard widgets: statistik, tabel proyek berjalan, pesan terbaru, aksi cepat.
-- [ ] Resource **Media** (pustaka): multi-upload, grid thumbnail, filter tipe, alt wajib untuk gambar, cegah hapus bila dipakai.
-- [ ] Field kustom **MediaPicker** (pilih dari pustaka / unggah baru / tempel URL YouTube-Vimeo), dipakai di semua resource.
-- [ ] Resource **Pages** → kelola **Sections** (form per `key`, repeater `section_items`, toggle visible, reorder).
-- [ ] Resource **Projects**: tab Info, Media (cover, video utama, galeri urut), Progres (persen, tahap, tanggal, hide_client/hide_percent, show_on_home), Pembaruan Progres (relation manager), SEO. Aksi "Tandai Selesai". Kolom toggle visible/featured di tabel, reorder.
-- [ ] Resource **Categories**, **Services**, **Clients**, **Testimonials** (reorder + toggle).
-- [ ] Resource **Messages**: inbox, status, catatan, ekspor CSV, badge jumlah baru di navigasi.
-- [ ] Halaman **Pengaturan Situs** (identitas, kontak, sosial, SEO, analytics, maintenance).
-- [ ] Resource **Users** & **Activity Log** (super_admin).
-- [ ] Tombol "Pratinjau" yang membuka halaman publik terkait.
-- [ ] Feature test: editor tidak bisa akses Users/Settings; CRUD proyek; toggle visible tercermin di publik.
+- [x] Peran & policy: `super_admin` semua; `editor` tanpa Users, Settings, Activity Log.
+- [x] Rate limit login (5 / 15 menit), 2FA opsional untuk super_admin (fitur MFA Filament).
+- [x] Dashboard widgets: statistik, tabel proyek berjalan, pesan terbaru, aksi cepat.
+- [x] Resource **Media** (pustaka): multi-upload, grid thumbnail, filter tipe, alt wajib untuk gambar, cegah hapus bila dipakai.
+- [x] Field kustom **MediaPicker** (pilih dari pustaka / unggah baru / tempel URL YouTube-Vimeo), dipakai di semua resource.
+- [x] Resource **Pages** → kelola **Sections** (form per `key`, repeater `section_items`, toggle visible, reorder).
+- [x] Resource **Projects**: tab Info, Media (cover, video utama, galeri urut), Progres (persen, tahap, tanggal, hide_client/hide_percent, show_on_home), Pembaruan Progres (relation manager), SEO. Aksi "Tandai Selesai". Kolom toggle visible/featured di tabel, reorder.
+- [x] Resource **Categories**, **Services**, **Clients**, **Testimonials** (reorder + toggle).
+- [x] Resource **Messages**: inbox, status, catatan, ekspor CSV, badge jumlah baru di navigasi.
+- [x] Halaman **Pengaturan Situs** (identitas, kontak, sosial, SEO, analytics, maintenance).
+- [x] Resource **Users** & **Activity Log** (super_admin).
+- [x] Tombol "Pratinjau" yang membuka halaman publik terkait.
+- [x] Feature test: editor tidak bisa akses Users/Settings; CRUD proyek; toggle visible tercermin di publik.
 
 ## Fase 4 — QA & siap deploy
 
