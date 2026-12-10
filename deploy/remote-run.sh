@@ -12,6 +12,7 @@ PHP="${PHP_BIN:-}"; [ -n "$PHP" ] || for p in /opt/cpanel/ea-php84/root/usr/bin/
   [ -x "$p" ] && "$p" -v 2>/dev/null | grep -q '(cli)' && { PHP="$p"; break; }; done
 [ -n "$PHP" ] || { echo "GAGAL: PHP CLI 8.3+ tidak ditemukan"; touch "$D/done-$REV"; exit 1; }
 echo "php: $PHP ($($PHP -r 'echo PHP_VERSION;'))"
+echo "disable_functions (CLI): $($PHP -r 'echo ini_get("disable_functions") ?: "-";')"
 MISSING=$("$PHP" -r 'foreach (["bcmath","ctype","curl","dom","fileinfo","gd","intl","mbstring","openssl","pdo_mysql","tokenizer","xml","zip"] as $e) if (!extension_loaded($e)) echo $e," ";')
 [ -z "$MISSING" ] || { echo "GAGAL: ekstensi PHP belum aktif: $MISSING"; touch "$D/done-$REV"; exit 1; }
 art(){ echo "\$ artisan $*"; "$PHP" "$APP/artisan" "$@" --no-interaction; }
@@ -30,6 +31,8 @@ cp -f "$STAGE/storage/app/public/.htaccess" "$APP/storage/app/public/.htaccess"
 if [ $FIRST = 1 ]; then mv "$D/env" "$APP/.env"; chmod 600 "$APP/.env"; fi
 rm -f "$D/env"
 chmod -R u+rwX "$APP/storage" "$APP/bootstrap/cache"
+# PHP di hosting ini tidak boleh memanggil symlink(); tautan storage dibuat dari shell.
+ln -sfn "$APP/storage/app/public" "$APP/public/storage"
 
 ADMIN_ARGS=()
 if [ $FIRST = 1 ] && [ -s "$D/adminemail" ]; then ADMIN_ARGS=(--admin-email="$(cat "$D/adminemail")" --admin-name="Admin Impresia" --admin-password-file="$D/adminpw"); fi
