@@ -1,57 +1,79 @@
-# DEPLOYMENT — cPanel
+# DEPLOYMENT — cPanel (cvimpresia.com)
 
-Domain dan hosting disiapkan **setelah** repo awal selesai dibangun. Dokumen ini adalah rencana; agent melengkapinya di Fase 4.
+Situs berjalan di akun cPanel bersama (shared hosting, server LiteSpeed). Akun ini juga melayani situs lain
+(pesantrenriyadhulquran.com sebagai domain utama, royalharamain.com). **Deploy hanya menyentuh** `~/impresia`,
+`~/impresia-deploy`, database `pesm4254_impresia`, dan docroot `~/public_html/cvimpresia`.
 
-## Syarat hosting
+## Tata letak di server
 
-- PHP **8.3+** (MultiPHP Manager) dengan ekstensi: bcmath, ctype, curl, dom, fileinfo, gd atau imagick, intl, mbstring, openssl, pdo_mysql, tokenizer, xml, zip.
-- MySQL 8 / MariaDB 10.6+.
-- Disk ≥ 10 GB bila video diunggah langsung; ≥ 3 GB bila video di YouTube/Vimeo.
-- SSH + Composer (sangat disarankan), Cron Jobs, AutoSSL.
-- MultiPHP INI: `upload_max_filesize = 128M`, `post_max_size = 128M`, `memory_limit = 256M`, `max_execution_time = 120`.
+| Lokasi | Isi |
+| --- | --- |
+| `~/impresia` | Aplikasi Laravel (kode, `vendor/`, `.env`, `storage/`). Di luar web root. |
+| `~/public_html/cvimpresia` | Docroot addon domain. Berisi salinan `public/`, `index.php` yang menunjuk ke `~/impresia`, dan tautan `storage` ke `~/impresia/storage/app/public`. Berkas milik cPanel (`.well-known`, `.user.ini`, `php.ini`, blok cPanel di `.htaccess`) dipertahankan. |
+| `~/impresia-deploy` | Rilis yang diunggah dan log tiap deploy (`run-<rev>.log`). |
 
-## Batasan yang membentuk kode
+- PHP **ea-php84** khusus vhost cvimpresia.com (situs lain tetap memakai versinya sendiri).
+- MultiPHP INI khusus vhost: `upload_max_filesize=128M`, `post_max_size=128M`, `memory_limit=256M`, `max_execution_time=120`.
+- Database MariaDB 11.4: `pesm4254_impresia` (user bernama sama).
+
+## Batasan hosting dan dampaknya ke kode
 
 | Batasan | Konsekuensi |
 | --- | --- |
-| Tidak ada Node di server | `npm run build` di lokal/CI; `public/build` di-deploy |
-| Tidak ada supervisor/daemon | Queue driver `database`; scheduler menjalankan `queue:work --stop-when-empty --max-time=50` tiap menit |
-| Tidak ada ffmpeg | Tidak ada transcoding video; poster video diunggah manual |
-| Shared CPU/RAM | Resize gambar di queue, satu per job |
+| Tidak ada SSH dan Node | Rilis dibangun di mesin pengembang (`deploy/build.sh`: aset Vite + vendor produksi), diunggah lewat API cPanel, dipasang oleh cron sekali-jalan. |
+| Tidak ada daemon/supervisor | Queue driver `database`. Cron tiap menit menjalankan `schedule:run`, yang menjalankan `queue:work --stop-when-empty --max-time=50`. |
+| Tidak ada ffmpeg | Tidak ada transcoding video; poster video diunggah manual. |
+| CPU/RAM terbatas | Resize gambar ke WebP 400/800/1600 di antrean, satu gambar per job. |
 
-## Langkah deploy (rencana)
+## Kredensial (di mesin pengembang, di luar repo)
 
-1. Buat database + user MySQL di cPanel.
-2. Clone repo via **Git Version Control** cPanel (atau upload) ke `~/impresia` — di luar `public_html`.
-3. Arahkan document root domain ke `~/impresia/public`. Bila tidak bisa (domain utama), symlink: `public_html` → `~/impresia/public`.
-4. Lewat SSH:
+`~/.config/impresia/` (izin 700, berkas 600):
 
-```bash
-cd ~/impresia
-composer install --no-dev --optimize-autoloader
-cp .env.example .env   # isi APP_ENV=production, APP_DEBUG=false, APP_URL, DB_*, MAIL_*, ADMIN_*
-php artisan key:generate
-php artisan impresia:install   # migrate --force, seed admin, storage:link, config/route/view cache
-```
+- `cpanel.env`: login cPanel, `SITE_DOMAIN`, `SITE_DOCROOT`
+- `cp.sh`: helper API cPanel (login sesi; Basic Auth ditolak host ini)
+- `deploy.env`: dibuat oleh `setup`. Berisi `DB_*`, `APP_KEY`, dan email + kata sandi super admin awal.
 
-5. Aset: build di lokal (`npm ci && npm run build`) lalu upload `public/build`, atau biarkan GitHub Actions membangun dan deploy.
-6. Cron Jobs cPanel (tiap menit):
+## Perintah
 
 ```bash
-cd ~/impresia && php artisan schedule:run >> /dev/null 2>&1
+deploy/cpanel-deploy.sh setup        # sekali: database, PHP 8.4 + INI untuk cvimpresia.com
+deploy/cpanel-deploy.sh              # deploy: hanya dari main yang bersih & sama dengan origin/main
+deploy/cpanel-deploy.sh cron-queue   # sekali: cron tiap menit untuk antrean & scheduler
 ```
 
-7. Email: buat akun email di cPanel, isi `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT=465`, `MAIL_ENCRYPTION=ssl`.
-8. Backup harian lewat cPanel Backup/JetBackup (database + `storage/app/public`).
+Urutan deploy (`deploy/remote-run.sh` di server):
 
-## Update berikutnya
+1. Cek PHP CLI 8.3+ dan ekstensi wajib.
+2. Ekstrak rilis.
+3. `artisan down --render=errors::503`, sehingga pengunjung melihat halaman perawatan bermerek.
+4. Salin kode ke `~/impresia`. `.env` dan `storage/` dipertahankan.
+5. `php artisan impresia:install`: migrate, konten awal (hanya yang belum ada, tidak menimpa suntingan admin), super admin pertama, `storage:link`, cache.
+6. Salin `public/` ke docroot. `index.php` diarahkan ke `~/impresia`, dan blok cPanel di `.htaccess` dipertahankan.
+7. `artisan up`.
 
-```bash
-cd ~/impresia && git pull && composer install --no-dev -o && php artisan migrate --force && php artisan optimize
-```
+Instalasi pertama juga memasang `.env` produksi dan membuat super admin dari `deploy.env`. Kata sandi dikirim lewat
+berkas sementara yang dihapus setelah dibaca.
+
+## Email
+
+`MAIL_MAILER=sendmail` (exim server) dengan pengirim `noreply@cvimpresia.com`. Notifikasi pesan masuk dikirim ke
+email di Pengaturan Situs (atau `CONTACT_NOTIFY_EMAIL`). Bila notifikasi masuk folder spam, buat akun email di cPanel
+lalu ganti ke SMTP: `MAIL_MAILER=smtp`, `MAIL_HOST=mail.cvimpresia.com`, `MAIL_PORT=465`, `MAIL_SCHEME=smtps`,
+`MAIL_USERNAME`, `MAIL_PASSWORD`.
 
 ## Keamanan
 
-- `.env` di luar web root (otomatis bila document root = `public`).
-- `storage/app/public/.htaccess` menolak eksekusi skrip.
-- `APP_DEBUG=false` di produksi.
+- `.env` dan kode di luar web root. Docroot hanya berisi aset publik dan `index.php`.
+- `storage/app/public/.htaccess` menolak eksekusi skrip, dan berkas unggahan diperiksa MIME dari isinya. PHP yang menyamar sebagai `.jpg` ditolak (ada tesnya).
+- `public/.htaccess` memaksa HTTPS dan menolak berkas tersembunyi (`.env`, `.git`).
+- Middleware `SecurityHeaders` memasang `nosniff`, `SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, dan HSTS di produksi.
+- `APP_DEBUG=false`, log harian dengan level `warning`.
+
+## Backup
+
+Gunakan Backup / JetBackup di cPanel: database `pesm4254_impresia` dan folder `~/impresia/storage/app/public`
+(berkas media). Kode bisa dibangun ulang dari repo.
+
+## Alternatif: Git Version Control cPanel
+
+`.cpanel.yml` di repo hanya berguna bila hosting kelak punya Composer di server. Hosting saat ini memakai skrip di atas.

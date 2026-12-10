@@ -1,0 +1,9 @@
+# Alternatif deploy lewat Git Version Control cPanel. HANYA berfungsi bila server punya Composer dan
+# public/build sudah ada (hosting saat ini tidak punya Node/SSH: pakai deploy/cpanel-deploy.sh, lihat docs/DEPLOYMENT.md).
+---
+deployment:
+  tasks:
+    - export APP=$HOME/impresia
+    - /bin/rsync -a --delete --exclude=.git --exclude=.env --exclude=storage/ ./ $APP/
+    - cd $APP && composer install --no-dev --optimize-autoloader --no-interaction
+    - cd $APP && /opt/cpanel/ea-php84/root/usr/bin/php artisan impresia:install --no-interaction

@@ -53,8 +53,8 @@ Kerjakan berurutan. Centang `[x]` saat selesai dan commit per tugas (pesan commi
 
 - [ ] Lighthouse mobile ≥ 85 di Home, Portfolio, detail proyek; perbaiki LCP/CLS.
 - [ ] Uji responsif 360, 768, 1024, 1440 px.
-- [ ] Cek keamanan: upload file `.php` disamarkan ditolak, `storage` tidak mengeksekusi PHP (`.htaccess`), header keamanan.
-- [ ] `public/.htaccess` + `storage/app/public/.htaccess` siap cPanel.
-- [ ] Command `php artisan impresia:install` (migrate, seed admin, storage:link, cache) untuk server.
-- [ ] Lengkapi `docs/DEPLOYMENT.md` dengan langkah aktual dan `.cpanel.yml`.
-- [ ] Panduan admin singkat `docs/ADMIN-GUIDE.md` (bahasa Indonesia, untuk pengguna non-teknis).
+- [x] Cek keamanan: upload file `.php` disamarkan ditolak, `storage` tidak mengeksekusi PHP (`.htaccess`), header keamanan.
+- [x] `public/.htaccess` + `storage/app/public/.htaccess` siap cPanel.
+- [x] Command `php artisan impresia:install` (migrate, seed admin, storage:link, cache) untuk server.
+- [x] Lengkapi `docs/DEPLOYMENT.md` dengan langkah aktual dan `.cpanel.yml`.
+- [x] Panduan admin singkat `docs/ADMIN-GUIDE.md` (bahasa Indonesia, untuk pengguna non-teknis).
