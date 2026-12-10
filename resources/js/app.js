@@ -3,6 +3,7 @@ import Alpine from 'alpinejs';
 // Muncul saat masuk layar. Tanpa JS atau dengan gerak dikurangi, elemen langsung tampil (CSS hanya
 // menyembunyikan di dalam prefers-reduced-motion: no-preference, dan kelas ditambahkan di sini).
 function reveal() {
+    clearTimeout(window.__revealFallback);
     const items = document.querySelectorAll('[data-reveal]');
     if (!('IntersectionObserver' in window)) {
         items.forEach((el) => el.classList.add('is-visible'));

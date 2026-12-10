@@ -4,7 +4,7 @@
     <main>
         @if ($s = $sections->get('story'))
             <section class="container-site grid gap-12 py-20 sm:py-28 {{ $s->media ? 'lg:grid-cols-[1fr_0.9fr] lg:items-center' : '' }}" aria-labelledby="story-title">
-                <div class="max-w-3xl" data-reveal>
+                <div class="max-w-3xl">
                     <x-section-label>{{ __('Profil') }}</x-section-label>
                     <h2 id="story-title" class="mt-4 font-display text-[clamp(2rem,4vw,3rem)] font-semibold tracking-tight">{!! \App\Support\Links::accent($s->title) !!}</h2>
                     <div class="prose-impresia mt-6 text-lg">{!! $s->body !!}</div>

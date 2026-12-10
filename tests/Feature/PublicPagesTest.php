@@ -126,4 +126,16 @@ class PublicPagesTest extends TestCase
 
         $this->get('/')->assertStatus(503)->assertSee('Sedang dalam perawatan');
     }
+
+    public function test_first_screen_does_not_wait_for_javascript(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        // Konten hanya disembunyikan untuk animasi bila JS aktif, dengan pengaman bila app.js gagal dimuat.
+        $this->assertStringContainsString("classList.add('js')", $html);
+        $this->assertStringContainsString('no-reveal', $html);
+        // Judul hero (elemen LCP) tidak dibungkus animasi muncul.
+        $hero = substr($html, 0, (int) strpos($html, '</h1>'));
+        $this->assertStringNotContainsString('data-reveal', substr($hero, (int) strrpos($hero, 'id="konten"')));
+    }
 }

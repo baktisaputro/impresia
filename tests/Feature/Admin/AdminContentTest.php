@@ -12,6 +12,7 @@ use App\Filament\Resources\Projects\Pages\CreateProject;
 use App\Filament\Resources\Projects\Pages\EditProject;
 use App\Filament\Resources\Projects\Pages\ListProjects;
 use App\Filament\Resources\Users\Pages\ManageUsers;
+use App\Models\Client;
 use App\Models\Media;
 use App\Models\Message;
 use App\Models\Project;
@@ -21,6 +22,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -214,5 +216,25 @@ class AdminContentTest extends TestCase
 
         Livewire::test(ListMedia::class)->filterTable('missing_alt', false)
             ->assertOk()->assertCanSeeTableRecords([$lengkap])->assertCanNotSeeTableRecords([$tanpaAlt]);
+    }
+
+    public function test_project_list_loads_relations_without_query_per_row(): void
+    {
+        foreach (range(1, 8) as $i) {
+            Project::factory()->ongoing(10 * $i)->create([
+                'client_id' => Client::factory()->create()->id,
+                'main_media_id' => Media::factory()->create()->id,
+            ]);
+        }
+
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        Livewire::test(ListProjects::class)->assertOk();
+        $queries = collect(DB::getQueryLog())->pluck('query');
+        DB::disableQueryLog();
+
+        foreach (['clients', 'media', 'project_progress'] as $table) {
+            $this->assertLessThanOrEqual(2, $queries->filter(fn (string $q) => str_contains($q, 'from "'.$table.'"'))->count(), "Query ke tabel {$table} dijalankan per baris.");
+        }
     }
 }

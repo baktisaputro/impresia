@@ -33,13 +33,16 @@
     RewriteRule ^ index.php [L]
 </IfModule>
 
-# Aset Vite bernama hash (app-XXXXXXXX.css): aman di-cache setahun. Tanpa <If> agar kompatibel LiteSpeed. Font dan gambar statis 30 hari.
+# Cache browser. Tanpa <If> dan tanpa "Header setifempty" (keduanya tidak dikenal LiteSpeed).
+# Urutan penting: aturan umum dulu, aset Vite ber-hash terakhir agar menimpanya.
 <IfModule mod_headers.c>
+    # Gambar, ikon, font, serta JS/CSS panel admin (Filament/Livewire memakai ?v=versi di URL): 30 hari.
+    <FilesMatch "\.(?i:woff2|svg|png|jpe?g|webp|ico|js|css)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    # Aset Vite bernama hash (app-XXXXXXXX.css): isi tidak pernah berubah, aman setahun.
     <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
-    </FilesMatch>
-    <FilesMatch "\.(?i:woff2|svg|png|jpe?g|webp|ico)$">
-        Header setifempty Cache-Control "public, max-age=2592000"
     </FilesMatch>
 </IfModule>
 <IfModule mod_deflate.c>

@@ -49,6 +49,8 @@
         <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
     @endif
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+    {{-- Konten [data-reveal] hanya disembunyikan bila JS aktif; bila app.js gagal dimuat dalam 3 dtk, semuanya ditampilkan. --}}
+    <script>document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.add('no-reveal')},3000)</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script type="application/ld+json">{!! json_encode($org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
     @foreach ($schema as $item)

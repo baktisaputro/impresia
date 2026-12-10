@@ -97,6 +97,12 @@ ENV
     if "$CP" uapi Fileman/get_file_information path="$D/done-$REV" | grep -q '"type"'; then break; fi; done; echo
   "$CP" api2 Cron remove_line linekey="$KEY" >/dev/null; echo "- cron sekali-jalan dihapus"
   "$CP" uapi Fileman/get_file_content dir="$D" file="run-$REV.log" | python3 -c "import sys,json;print((json.load(sys.stdin).get('data') or {}).get('content','(log tidak ada)'))"
+  # Pemanasan: permintaan pertama setelah deploy menyalakan PHP (1-2 dtk). Lakukan di sini agar pengunjung
+  # pertama tidak menanggungnya, sekaligus mengisi ulang cache halaman publik yang baru dikosongkan.
+  echo "- pemanasan halaman publik"
+  for p in / /about /services /portfolio /contact /privacy; do
+    printf '  %-11s %s\n' "$p" "$(curl -s -o /dev/null -w '%{http_code} %{time_total}dtk' "https://$DOMAIN$p")"
+  done
   ;;
 cron-queue)
   if "$CP" api2 Cron listcron | grep -qF "impresia && $PHPBIN artisan schedule:run"; then echo "cron antrean sudah ada"; else
