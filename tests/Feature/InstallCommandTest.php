@@ -66,6 +66,8 @@ class InstallCommandTest extends TestCase
 
     public function test_install_empties_public_page_cache(): void
     {
+        // Seperti deploy ulang di produksi: konten sudah ada, jadi seeder tidak membuat apa pun (tanpa observer yang mengosongkan cache).
+        $this->artisan('impresia:install', ['--no-cache' => true])->assertSuccessful();
         ContentCache::store()->put('page:uji', '<html>rilis lama</html>', now()->addDay());
 
         $this->artisan('impresia:install', ['--no-cache' => true])->assertSuccessful();
