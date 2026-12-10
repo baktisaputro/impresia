@@ -20,6 +20,11 @@ class GenerateMediaConversions implements ShouldQueue
 
     public function handle(MediaService $service): void
     {
+        // Foto kamera 24 MP butuh ~100 MB di GD saat di-resize; batas CLI hosting sering 128 MB.
+        if ((int) ini_get('memory_limit') !== -1 && (int) ini_get('memory_limit') < 512) {
+            @ini_set('memory_limit', '512M');
+        }
+
         $media = Media::query()->find($this->mediaId);
         if ($media) {
             $service->generateConversions($media);
