@@ -5,7 +5,9 @@ namespace Tests\Feature;
 use App\Models\Page;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class InstallCommandTest extends TestCase
@@ -38,5 +40,26 @@ class InstallCommandTest extends TestCase
         $this->seed();
         $this->get('/')->assertHeader('X-Content-Type-Options', 'nosniff')->assertHeader('X-Frame-Options', 'SAMEORIGIN')
             ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    }
+
+    public function test_scheduled_queue_runs_in_process_and_sends_queued_contact_mail(): void
+    {
+        $this->seed();
+        config(['queue.default' => 'database', 'mail.default' => 'array', 'impresia.page_cache' => false]);
+
+        $this->post('/contact', ['name' => 'Uji', 'email' => 'uji@example.com', 'body' => 'Pesan uji antrean terjadwal.'])->assertRedirect();
+        $this->assertSame(1, DB::table('jobs')->count());
+
+        $this->artisan('schedule:run')->assertSuccessful();
+
+        $this->assertSame(0, DB::table('jobs')->count());
+        $this->assertSame(0, DB::table('failed_jobs')->count());
+        $this->assertCount(1, Mail::mailer()->getSymfonyTransport()->messages());
+    }
+
+    public function test_mail_test_command_reports_success(): void
+    {
+        config(['mail.default' => 'array']);
+        $this->artisan('impresia:mail-test', ['to' => 'noreply@cvimpresia.com'])->assertSuccessful();
     }
 }

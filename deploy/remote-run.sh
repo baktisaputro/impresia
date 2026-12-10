@@ -30,6 +30,12 @@ else find "$APP" -mindepth 1 -maxdepth 1 ! -name .env ! -name storage -exec rm -
 cp -f "$STAGE/storage/app/public/.htaccess" "$APP/storage/app/public/.htaccess"
 if [ $FIRST = 1 ]; then mv "$D/env" "$APP/.env"; chmod 600 "$APP/.env"; fi
 rm -f "$D/env"
+# Perubahan kunci .env (deploy/cpanel-deploy.sh mail-setup / env): baris KUNCI=nilai, menimpa atau menambah.
+if [ -s "$D/env-set" ]; then
+  while IFS= read -r line; do k="${line%%=*}"; [ -n "$k" ] || continue
+    grep -v "^$k=" "$APP/.env" > "$APP/.env.tmp" || true; echo "$line" >> "$APP/.env.tmp"; mv "$APP/.env.tmp" "$APP/.env"; echo "env: $k diperbarui"
+  done < "$D/env-set"; chmod 600 "$APP/.env"; rm -f "$D/env-set"
+fi
 chmod -R u+rwX "$APP/storage" "$APP/bootstrap/cache"
 # PHP di hosting ini tidak boleh memanggil symlink(); tautan storage dibuat dari shell.
 ln -sfn "$APP/storage/app/public" "$APP/public/storage"
@@ -38,6 +44,7 @@ ADMIN_ARGS=()
 if [ $FIRST = 1 ] && [ -s "$D/adminemail" ]; then ADMIN_ARGS=(--admin-email="$(cat "$D/adminemail")" --admin-name="Admin Impresia" --admin-password-file="$D/adminpw"); fi
 art impresia:install "${ADMIN_ARGS[@]}" || { echo "GAGAL install"; art up; touch "$D/done-$REV"; exit 1; }
 rm -f "$D/adminpw" "$D/adminemail"
+[ -s "$D/mailtest" ] && { art impresia:mail-test "$(cat "$D/mailtest")" || true; rm -f "$D/mailtest"; }
 
 # Docroot addon domain (di dalam public_html) berisi berkas milik cPanel (.well-known AutoSSL, .user.ini, php.ini,
 # blok cPanel di .htaccess) yang dipertahankan. Isi public/ disalin; index.php diarahkan ke aplikasi di ~/impresia.
