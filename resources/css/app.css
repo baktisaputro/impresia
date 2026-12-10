@@ -135,35 +135,6 @@
         @apply text-orange-soft;
     }
 
-    /* Motif identitas: sudut jendela bidik kamera di bingkai media unggulan. */
-    .viewfinder {
-        position: relative;
-    }
-
-    .viewfinder::before,
-    .viewfinder::after {
-        content: '';
-        position: absolute;
-        width: 1.75rem;
-        height: 1.75rem;
-        pointer-events: none;
-        z-index: 2;
-    }
-
-    .viewfinder::before {
-        top: 0.75rem;
-        left: 0.75rem;
-        border-top: 3px solid var(--color-brand-orange);
-        border-left: 3px solid var(--color-brand-orange);
-    }
-
-    .viewfinder::after {
-        right: 0.75rem;
-        bottom: 0.75rem;
-        border-right: 3px solid var(--color-brand-orange);
-        border-bottom: 3px solid var(--color-brand-orange);
-    }
-
     .prose-impresia {
         @apply max-w-none text-[1.0625rem] leading-relaxed text-ink;
     }

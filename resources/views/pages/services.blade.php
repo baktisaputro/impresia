@@ -21,7 +21,7 @@
                         {{-- Layanan bergantian kiri/kanan bila ada media; tanpa media tampil sebagai baris teks penuh. --}}
                         <article id="{{ $service->slug }}" class="scroll-mt-8 grid gap-8 {{ $service->media ? 'lg:grid-cols-2 lg:items-center' : '' }}" data-reveal>
                             @if ($service->media)
-                                <div class="viewfinder overflow-hidden rounded-card {{ $i % 2 ? 'lg:order-2' : '' }}">
+                                <div class="overflow-hidden rounded-card {{ $i % 2 ? 'lg:order-2' : '' }}">
                                     <x-media :media="$service->media" mode="inline" sizes="(min-width: 1024px) 600px, 100vw" class="w-full" />
                                 </div>
                             @endif

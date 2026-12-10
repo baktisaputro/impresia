@@ -15,7 +15,7 @@
                         @foreach ($featured as $i => $project)
                             @php $m = $project->cardMedia(); $video = $project->mainMedia; @endphp
                             <li class="w-full shrink-0 snap-start" aria-roledescription="slide" aria-label="{{ $i + 1 }} / {{ $featured->count() }}">
-                                <article class="viewfinder media-zoom relative overflow-hidden rounded-card bg-brand-blue-dark" style="aspect-ratio: 16 / 11">
+                                <article class="media-zoom relative overflow-hidden rounded-card bg-brand-blue-dark" style="aspect-ratio: 16 / 11">
                                     @if ($m && $m->previewUrl())
                                         <x-media :media="$m" sizes="(min-width: 1024px) 640px, 100vw" class="absolute inset-0 size-full" />
                                     @endif

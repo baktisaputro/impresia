@@ -29,7 +29,7 @@ Situs portofolio rumah produksi video untuk calon klien instansi pemerintah dan 
 | Poppins 600/700 untuk judul | Sans geometris tebal yang dekat dengan referensi; cocok untuk judul hero besar. |
 | Inter 400/500/600 untuk isi | Tetap terbaca di ukuran 16 px di layar ponsel; satu keluarga juga dipakai panel admin. |
 | Font self-hosted, subset latin | Tanpa permintaan ke CDN pihak ketiga, dan file lebih kecil untuk 4G. |
-| Motif identitas: sudut jendela bidik kamera (oranye) di media unggulan | Bahasa visual operator kamera, langsung terkait produksi video; dipakai hemat di hero, showreel, dan detail proyek. |
+| Motif identitas: sudut jendela bidik kamera (oranye) hanya pada tanda label section | Bahasa visual operator kamera. Siku di dalam bingkai media/kartu membulat dihapus (10 Des 2026, masukan owner): siku tajam bertabrakan dengan sudut membulat. |
 | Kartu radius 24 px, tombol pil | Radius besar untuk bingkai media seperti referensi; pil hanya penanda "ini tombol". |
 | Glass hanya di kartu statistik hero | Satu-satunya tempat teks duduk di atas foto selain judul; dosis 1 elemen (R-10). |
 | Fokus: garis biru 3 px di latar terang, putih di latar biru/gelap | Oranye tidak mencapai 3:1 di biru; biru 8.44:1 di putih. |

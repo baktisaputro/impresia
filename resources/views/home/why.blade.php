@@ -12,10 +12,10 @@
                         <div class="media-zoom overflow-hidden rounded-card" style="aspect-ratio: 1 / 1"><x-media :media="$item->media" sizes="240px" class="size-full" /></div>
                     @endforeach
                 </div>
-                <div class="media-zoom viewfinder overflow-hidden rounded-card" style="aspect-ratio: 3 / 4"><x-media :media="$photos[0]->media" sizes="(min-width: 1024px) 360px, 60vw" class="size-full" /></div>
+                <div class="media-zoom overflow-hidden rounded-card" style="aspect-ratio: 3 / 4"><x-media :media="$photos[0]->media" sizes="(min-width: 1024px) 360px, 60vw" class="size-full" /></div>
             </div>
         @else
-            <div class="on-dark viewfinder relative flex aspect-[4/3] items-end overflow-hidden rounded-card bg-brand-blue p-8 text-white sm:p-10" data-reveal>
+            <div class="on-dark relative flex aspect-[4/3] items-end overflow-hidden rounded-card bg-brand-blue p-8 text-white sm:p-10" data-reveal>
                 <p class="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight font-semibold">{{ setting('site.tagline') }}</p>
             </div>
         @endif

@@ -1,6 +1,6 @@
 {{-- Ajakan penutup: satu-satunya tombol oranye di halaman (WhatsApp), aksen di momen kunci. --}}
 <section class="px-2 sm:px-3" aria-labelledby="cta-title">
-    <div class="on-dark viewfinder relative isolate overflow-hidden rounded-card bg-brand-blue-dark text-white">
+    <div class="on-dark relative isolate overflow-hidden rounded-card bg-brand-blue-dark text-white">
         @if ($section->media && $section->media->previewUrl())
             <x-media :media="$section->media" sizes="100vw" class="absolute inset-0 -z-10 size-full" />
             <div class="absolute inset-0 -z-10 bg-ink/70" aria-hidden="true"></div>
