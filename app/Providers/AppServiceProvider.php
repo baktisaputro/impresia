@@ -31,6 +31,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Unggahan sementara Livewire (pustaka media): ikuti batas video di config/media.php, bukan bawaan 12 MB.
+        config([
+            'livewire.temporary_file_upload.rules' => ['required', 'file', 'max:'.config('media.max_video_kb')],
+            'livewire.temporary_file_upload.max_upload_time' => 15,
+        ]);
+
         foreach ([Media::class, Page::class, Section::class, SectionItem::class, Category::class, Client::class, Project::class,
             ProjectMedia::class, ProjectProgress::class, ProgressUpdate::class, Service::class, Testimonial::class, Setting::class] as $model) {
             $model::observe(ContentObserver::class);

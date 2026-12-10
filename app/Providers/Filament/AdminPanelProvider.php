@@ -2,7 +2,9 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\Login;
 use App\Filament\Support\LocalAvatarProvider;
+use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -12,7 +14,6 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
-use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -28,7 +29,10 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login()
+            ->login(Login::class)
+            ->profile(isSimple: false)
+            // 2FA opsional (aplikasi authenticator); tiap pengguna mengaktifkan sendiri di Profil.
+            ->multiFactorAuthentication([AppAuthentication::make()->recoverable()])
             ->passwordReset()
             ->brandName('Impresia')
             ->brandLogo(fn () => asset('images/logo-placeholder.svg'))
@@ -37,7 +41,10 @@ class AdminPanelProvider extends PanelProvider
             ->favicon(asset('favicon.svg'))
             // Biru brand sebagai warna utama panel (docs/DESIGN.md); oranye untuk peringatan/aksen.
             ->colors([
-                'primary' => Color::hex('#0047AB'),
+                // Skala manual: shade 600 = #0047AB (biru brand) agar tombol utama berwarna brand dengan teks putih (kontras 8.4:1).
+                // Color::hex() menghasilkan skala yang shade 600-nya jauh lebih terang dari warna brand, sehingga tombol tampil pucat.
+                'primary' => [50 => '#EEF4FC', 100 => '#D9E6F8', 200 => '#B3CCF0', 300 => '#7FA8E3', 400 => '#3F7AD0', 500 => '#1A5DBE',
+                    600 => '#0047AB', 700 => '#00398C', 800 => '#00337A', 900 => '#002A63', 950 => '#001A40'],
                 'warning' => Color::hex('#F26B1D'),
                 'gray' => Color::Slate,
             ])
@@ -49,9 +56,6 @@ class AdminPanelProvider extends PanelProvider
                 Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
-            ->widgets([
-                AccountWidget::class,
-            ])
             ->middleware([
                 DisableBladeIconComponents::class,
                 EncryptCookies::class,
@@ -63,6 +67,9 @@ class AdminPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DispatchServingFilamentEvent::class,
             ])
+            ->navigationGroups(['Konten', 'Media', 'Kotak Masuk', 'Sistem'])
+            ->sidebarCollapsibleOnDesktop()
+            ->databaseTransactions()
             ->authMiddleware([
                 Authenticate::class,
             ]);

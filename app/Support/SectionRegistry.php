@@ -76,7 +76,7 @@ class SectionRegistry
         return self::pages()[$page]['sections'][$key] ?? null;
     }
 
-    /** Ikon yang tersedia untuk item (digambar khusus di resources/views/components/icon.blade.php). */
+    /** Ikon yang tersedia untuk item (digambar khusus di resources/views/components/glyph.blade.php). */
     public static function icons(): array
     {
         return [
