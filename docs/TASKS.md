@@ -1,0 +1,60 @@
+# TASKS — Rencana pengerjaan
+
+Kerjakan berurutan. Centang `[x]` saat selesai dan commit per tugas (pesan commit dalam bahasa Inggris, singkat). Spesifikasi detail ada di `docs/PRD.md`.
+
+## Fase 0 — Setup
+
+- [ ] `composer install`, `npm install`, `.env`, `key:generate`, SQLite dev.
+- [ ] `php artisan filament:install --panels` (panel id `admin`, path `/admin`), warna primer panel = biru brand, logo dari Settings (fallback placeholder).
+- [ ] Locale `id`, timezone `Asia/Jakarta` di `config/app.php`.
+- [ ] Buat `public/images/logo-placeholder.svg` (teks "IMPRESIA" biru + aksen oranye) dan favicon sementara.
+- [ ] Pasang Tailwind 4 theme token sesuai `docs/DESIGN.md` di `resources/css/app.css`; Alpine, Swiper, GLightbox, font Poppins/Inter (self-hosted via @fontsource) di `resources/js/app.js`.
+
+## Fase 1 — Data & domain
+
+- [ ] Migrasi + model + factory untuk semua tabel di PRD §5 (`media`, `pages`, `sections`, `section_items`, `categories`, `projects`, `project_media`, `project_progress`, `progress_updates`, `services`, `clients`, `testimonials`, `messages`, `settings`; tambah `role` di `users`).
+- [ ] Trait `HasVisibility` (scope `visible()`), `Sortable` (scope `ordered()`), enum `ProjectStatus` (draft, ongoing, completed), `ProgressStage`, `MediaType`, `UserRole`, `MessageStatus`.
+- [ ] Service `SettingsRepository` (cache, helper `setting('contact.whatsapp')`).
+- [ ] Service `MediaService`: simpan upload, validasi MIME, buat varian WebP 400/800/1600 via job antrian, parse URL YouTube/Vimeo → embed URL + thumbnail.
+- [ ] Sanitasi SVG (tolak `<script>`, event handler) dan rich text (purifier) saat simpan.
+- [ ] Seeder: admin dari `.env`, pages + sections default, konten dari `docs/CONTENT.md`, kategori, layanan, klien, 10 proyek pengalaman (status completed, tanpa media), 2 proyek ongoing contoh.
+- [ ] Tes unit untuk scope, MediaService (parse embed), sanitasi.
+
+## Fase 2 — Situs publik
+
+- [ ] Layout: navbar pil, footer, tombol WhatsApp mengambang, meta SEO + Open Graph, schema.org `Organization`.
+- [ ] Komponen Blade: `x-media` (img srcset / video / embed), `x-section-label`, `x-button`, `x-progress-bar`, `x-project-card`, `x-stat-card`.
+- [ ] Home: 10 section sesuai PRD §3, urutan & visibilitas dari DB.
+- [ ] About, Services, Portfolio (grid + filter kategori/status via query string, tanpa SPA), detail proyek `/portfolio/{slug}` (galeri, linimasa progres, proyek terkait, `VideoObject`).
+- [ ] Contact: form + validasi + honeypot + rate limit (5/jam/IP) + Turnstile opsional, simpan ke `messages`, kirim email notifikasi via queue.
+- [ ] Halaman Kebijakan Privasi, 404, 500 bermerek.
+- [ ] `sitemap.xml` (route sendiri, cache) dan `robots.txt`.
+- [ ] Cache halaman publik; invalidasi otomatis saat model konten disimpan (observer).
+- [ ] Animasi scroll ringan, `prefers-reduced-motion`, video hero hanya di layar ≥ 768 px.
+- [ ] Feature test: semua halaman 200, item `is_visible=false` tidak tampil, proyek draft 404, form kontak tersimpan.
+
+## Fase 3 — Panel admin (Filament)
+
+- [ ] Peran & policy: `super_admin` semua; `editor` tanpa Users, Settings, Activity Log.
+- [ ] Rate limit login (5 / 15 menit), 2FA opsional untuk super_admin (fitur MFA Filament).
+- [ ] Dashboard widgets: statistik, tabel proyek berjalan, pesan terbaru, aksi cepat.
+- [ ] Resource **Media** (pustaka): multi-upload, grid thumbnail, filter tipe, alt wajib untuk gambar, cegah hapus bila dipakai.
+- [ ] Field kustom **MediaPicker** (pilih dari pustaka / unggah baru / tempel URL YouTube-Vimeo), dipakai di semua resource.
+- [ ] Resource **Pages** → kelola **Sections** (form per `key`, repeater `section_items`, toggle visible, reorder).
+- [ ] Resource **Projects**: tab Info, Media (cover, video utama, galeri urut), Progres (persen, tahap, tanggal, hide_client/hide_percent, show_on_home), Pembaruan Progres (relation manager), SEO. Aksi "Tandai Selesai". Kolom toggle visible/featured di tabel, reorder.
+- [ ] Resource **Categories**, **Services**, **Clients**, **Testimonials** (reorder + toggle).
+- [ ] Resource **Messages**: inbox, status, catatan, ekspor CSV, badge jumlah baru di navigasi.
+- [ ] Halaman **Pengaturan Situs** (identitas, kontak, sosial, SEO, analytics, maintenance).
+- [ ] Resource **Users** & **Activity Log** (super_admin).
+- [ ] Tombol "Pratinjau" yang membuka halaman publik terkait.
+- [ ] Feature test: editor tidak bisa akses Users/Settings; CRUD proyek; toggle visible tercermin di publik.
+
+## Fase 4 — QA & siap deploy
+
+- [ ] Lighthouse mobile ≥ 85 di Home, Portfolio, detail proyek; perbaiki LCP/CLS.
+- [ ] Uji responsif 360, 768, 1024, 1440 px.
+- [ ] Cek keamanan: upload file `.php` disamarkan ditolak, `storage` tidak mengeksekusi PHP (`.htaccess`), header keamanan.
+- [ ] `public/.htaccess` + `storage/app/public/.htaccess` siap cPanel.
+- [ ] Command `php artisan impresia:install` (migrate, seed admin, storage:link, cache) untuk server.
+- [ ] Lengkapi `docs/DEPLOYMENT.md` dengan langkah aktual dan `.cpanel.yml`.
+- [ ] Panduan admin singkat `docs/ADMIN-GUIDE.md` (bahasa Indonesia, untuk pengguna non-teknis).
