@@ -97,6 +97,22 @@ Alpine.data('marquee', () => ({
     paused: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 }));
 
+// Video latar hero: dimuat setelah halaman selesai, hanya di layar >= 768 px, tanpa mode hemat data,
+// dan tidak saat pengguna meminta gerak dikurangi. Di ponsel hanya poster yang tampil.
+function heroVideo() {
+    const ok =
+        window.matchMedia('(min-width: 768px)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        !(navigator.connection && navigator.connection.saveData);
+    if (!ok) return;
+    document.querySelectorAll('video[data-hero-video]').forEach((v) => {
+        v.src = v.dataset.src;
+        v.addEventListener('playing', () => (v.style.opacity = '1'), { once: true });
+        v.play().catch(() => {});
+    });
+}
+window.addEventListener('load', heroVideo);
+
 window.Alpine = Alpine;
 Alpine.start();
 
