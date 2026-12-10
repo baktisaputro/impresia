@@ -75,7 +75,7 @@ class MediaResource extends Resource
             ->columns([
                 Stack::make([
                     ImageColumn::make('preview')->getStateUsing(fn (Media $r) => $r->previewUrl(400))
-                        ->defaultImageUrl(asset('images/logo-placeholder.svg'))
+                        ->defaultImageUrl(asset('images/brand/impresia-icon.svg'))
                         ->imageHeight(150)->extraImgAttributes(['class' => 'w-full rounded-lg object-cover', 'style' => 'width:100%;object-fit:cover']),
                     TextColumn::make('title')->searchable(['title', 'alt'])->weight('medium')
                         ->getStateUsing(fn (Media $r) => $r->title ?: $r->alt ?: ($r->path ? basename($r->path) : $r->embed_url))->limit(40),

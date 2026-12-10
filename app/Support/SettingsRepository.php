@@ -73,7 +73,7 @@ class SettingsRepository
     {
         $media = $this->media($onDark ? 'site.logo_dark' : 'site.logo') ?? ($onDark ? $this->media('site.logo') : null);
 
-        return $media?->url() ?? asset($onDark ? 'images/logo-placeholder-light.svg' : 'images/logo-placeholder.svg');
+        return $media?->url() ?? asset($onDark ? 'images/brand/impresia-logo-horizontal-white.svg' : 'images/brand/impresia-logo-horizontal.svg');
     }
 
     public static function tableExists(): bool

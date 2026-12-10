@@ -12,12 +12,13 @@
 @source '../../storage/framework/views/*.php';
 
 /* Token dari docs/DESIGN.md. Rasio kontras dihitung dengan contrast-check:
-   putih di brand-blue 8.44, oranye di putih 3.05 (hanya judul >= 24px), orange-ink di putih 4.69,
-   orange-soft di brand-blue 4.81, muted di surface 5.70. */
+   putih di brand-blue 10.86, orange-heading di putih 3.07 (hanya judul >= 24px), orange-ink di putih 4.69,
+   orange-soft di brand-blue 6.20, ink di brand-orange 6.69. Biru #003399 dan oranye #FF6600 = warna logo asli., muted di surface 5.70. */
 @theme {
-    --color-brand-blue: #0047ab;
-    --color-brand-blue-dark: #00337a;
-    --color-brand-orange: #f26b1d;
+    --color-brand-blue: #003399;
+    --color-brand-blue-dark: #002266;
+    --color-brand-orange: #ff6600;
+    --color-orange-heading: #fd6000;
     --color-orange-ink: #c2510f;
     --color-orange-soft: #ffb37a;
     --color-surface: #f4f5f7;
@@ -119,9 +120,10 @@
         @apply inline-flex items-center gap-2 text-sm font-semibold text-orange-ink;
     }
 
-    /* Kata sorot di judul (hanya judul >= 24px: oranye 3.05:1 di putih; di latar biru pakai orange-soft 4.81:1). */
+    /* Kata sorot di judul (hanya judul >= 24px: orange-heading 3.07:1 di putih; di latar biru pakai orange-soft 6.20:1).
+       #FF6600 murni 2.94:1 di putih, sedikit di bawah 3:1, jadi teks memakai #FD6000 yang tampak sama. */
     .accent {
-        color: var(--color-brand-orange);
+        color: var(--color-orange-heading);
     }
 
     .on-dark .accent {

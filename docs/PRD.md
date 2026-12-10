@@ -190,6 +190,6 @@ Lihat `docs/DESIGN.md` dan `docs/reference/design-reference.jpg`. Ringkas: tata 
 
 - Warna: oranye, biru, putih dari logo — **diputuskan**.
 - NIB/NPWP: **tidak ditampilkan publik**.
-- Logo asli: **sedang diminta ke owner** → pakai placeholder (`public/images/logo-placeholder.svg`), bisa diganti dari admin.
+- Logo: **di-trace dari company profile** ke SVG/PNG/ICO (`public/images/brand/`). File vektor resmi masih diminta ke owner; bisa diganti dari admin.
 - Domain & hosting: **setelah repo awal dibangun**.
 - Terbuka: penyimpanan video (server vs YouTube/Vimeo — dukung keduanya), akun media sosial, jumlah admin, testimoni yang boleh dipublikasikan.

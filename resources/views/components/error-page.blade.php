@@ -14,7 +14,7 @@
 </head>
 <body class="min-h-dvh bg-white p-2 font-sans text-ink sm:p-3">
     <main class="on-dark relative flex min-h-[calc(100dvh-1rem)] flex-col justify-between overflow-hidden rounded-card bg-brand-blue-dark p-6 text-white sm:min-h-[calc(100dvh-1.5rem)] sm:p-10" style="background:#00337a;color:#fff">
-        <a href="{{ url('/') }}" class="inline-flex min-h-11 items-center"><img src="{{ asset('images/logo-placeholder-light.svg') }}" alt="Impresia" width="176" height="38" class="h-9 w-auto"></a>
+        <a href="{{ url('/') }}" class="inline-flex min-h-11 items-center"><img src="{{ asset('images/brand/impresia-logo-horizontal-white.svg') }}" alt="Impresia" width="176" height="38" class="h-9 w-auto"></a>
         <div class="max-w-2xl py-16">
             <p class="font-display text-[clamp(4rem,14vw,9rem)] leading-none font-semibold text-orange-soft">{{ $code }}</p>
             <h1 class="mt-4 font-display text-[clamp(1.75rem,4vw,3rem)] leading-tight font-semibold">{{ $title }}</h1>

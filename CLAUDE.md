@@ -43,7 +43,7 @@ Login admin awal dibuat oleh seeder dari `.env` (`ADMIN_EMAIL`, `ADMIN_PASSWORD`
 - **Tampil/Sembunyi & urutan:** setiap model konten punya `is_visible` dan `sort_order`; query publik selalu lewat scope `visible()` dan `ordered()`.
 - **Slot media:** gambar, video unggahan, atau embed YouTube/Vimeo, lewat satu model `Media` dan satu komponen Blade `<x-media :media="..."/>`.
 - **NIB, NPWP, dan legalitas TIDAK boleh ditampilkan** di situs publik, dan jangan dibuat field-nya.
-- **Logo:** file asli belum ada. Pakai `public/images/logo-placeholder.svg`; logo bisa diganti dari Pengaturan Situs.
+- **Logo:** hasil trace dari company profile ada di `public/images/brand/` (lihat bagian Logo di `docs/DESIGN.md`). Logo dan favicon bisa diganti dari Pengaturan Situs.
 - **Warna brand:** oranye, biru, putih (lihat `docs/DESIGN.md`). Jangan pakai hijau lime dari referensi.
 - **Kompatibel cPanel:** tidak ada Node di server, tidak ada daemon/supervisor, tidak ada ffmpeg. Queue = driver `database` + scheduler cron. Lihat `docs/DEPLOYMENT.md`.
 - **Keamanan:** validasi MIME dari isi file, sanitasi rich text & SVG, rate limit login dan form kontak, policy per peran (`super_admin`, `editor`).
