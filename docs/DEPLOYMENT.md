@@ -13,7 +13,8 @@ Situs berjalan di akun cPanel bersama (shared hosting, server LiteSpeed). Akun i
 | `~/impresia-deploy` | Rilis yang diunggah dan log tiap deploy (`run-<rev>.log`). |
 
 - PHP **ea-php84** khusus vhost cvimpresia.com (situs lain tetap memakai versinya sendiri).
-- MultiPHP INI khusus vhost: `upload_max_filesize=128M`, `post_max_size=128M`, `memory_limit=256M`, `max_execution_time=120`.
+- Batas PHP (`upload_max_filesize=128M`, `post_max_size=128M`, `memory_limit=256M`, `max_execution_time=120`) lewat `php_value` di `.htaccess` (blok `lsapi_module`), karena akun ini tidak punya fitur MultiPHP INI Editor.
+- PHP hosting menonaktifkan `symlink()` dan `exec()`. Tautan `public/storage` dibuat oleh `deploy/remote-run.sh` dengan `ln -s`.
 - Database MariaDB 11.4: `pesm4254_impresia` (user bernama sama).
 
 ## Batasan hosting dan dampaknya ke kode

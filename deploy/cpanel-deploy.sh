@@ -41,7 +41,8 @@ setup)
   [ -n "${ADMIN_EMAIL:-}" ] || setvar ADMIN_EMAIL "impresiaadiyatamamandiri@gmail.com"
   [ -n "${ADMIN_PASSWORD:-}" ] || setvar ADMIN_PASSWORD "$(openssl rand -base64 24 | tr -d '/+=' | cut -c1-20)"
   echo "- PHP $PHPV hanya untuk $DOMAIN"; "$CP" uapi LangPHP/php_set_vhost_versions version="$PHPV" vhost="$DOMAIN" | ok
-  echo "- INI $DOMAIN (unggah video 128 MB)"
+  # MultiPHP INI Editor tidak tersedia di akun ini; batas unggah diatur lewat php_value di public/.htaccess.
+  echo "- INI $DOMAIN (unggah video 128 MB; boleh gagal)"
   "$CP" uapi LangPHP/php_ini_set_user_basic_directives type=vhost vhost="$DOMAIN" \
     directive-1="upload_max_filesize:128M" directive-2="post_max_size:128M" directive-3="memory_limit:256M" directive-4="max_execution_time:120" | ok || true
   mkdirr impresia; mkdirr impresia-deploy

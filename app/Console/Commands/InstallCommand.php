@@ -27,8 +27,13 @@ class InstallCommand extends Command
         $this->components->task('Konten awal (hanya yang belum ada)', fn () => $this->callSilently('db:seed', ['--force' => true]) === 0);
         $this->createAdmin();
 
+        // Hosting ini menonaktifkan symlink()/exec() di PHP; skrip deploy membuat tautan dengan `ln -s` sebelum perintah ini.
         if (! is_link(public_path('storage')) && ! file_exists(public_path('storage'))) {
-            $this->components->task('Tautan storage', fn () => $this->callSilently('storage:link') === 0);
+            if (! function_exists('symlink') && ! function_exists('exec')) {
+                $this->components->warn('Tautan storage belum ada dan PHP tidak boleh membuatnya. Jalankan: ln -s '.storage_path('app/public').' '.public_path('storage'));
+            } else {
+                $this->components->task('Tautan storage', fn () => $this->callSilently('storage:link') === 0);
+            }
         }
 
         if (! $this->option('no-cache')) {
