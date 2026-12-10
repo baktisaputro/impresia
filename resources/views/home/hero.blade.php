@@ -47,7 +47,7 @@
                 <div class="grid grid-cols-2 gap-3 lg:grid-cols-1" data-reveal>
                     @foreach ($statItems as $item)
                         {{-- Glass hanya di sini: satu-satunya kartu yang duduk di atas foto (dosis R-10). --}}
-                        <div class="flex items-start justify-between gap-3 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md lg:items-center">
+                        <div class="flex items-start justify-between gap-3 rounded-2xl border border-white/20 bg-white/10 p-4 lg:items-center">
                             <div>
                                 <p class="font-display text-3xl font-semibold" x-data="countUp(@js($item->value))" x-text="shown">{{ $item->value }}</p>
                                 <p class="text-sm text-white/85">{{ $item->title }}</p>
