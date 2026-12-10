@@ -187,4 +187,32 @@ class AdminContentTest extends TestCase
 
         Livewire::test(ManageUsers::class)->assertActionHidden(TestAction::make(DeleteAction::class)->table($admin));
     }
+
+    public function test_project_status_tabs_filter_the_list(): void
+    {
+        $ongoing = Project::factory()->ongoing(40)->create(['title' => 'Proyek Berjalan Uji']);
+        $done = Project::factory()->create(['title' => 'Proyek Selesai Uji', 'status' => ProjectStatus::Completed]);
+
+        Livewire::test(ListProjects::class)->set('activeTab', ProjectStatus::Ongoing->value)
+            ->assertOk()->assertCanSeeTableRecords([$ongoing])->assertCanNotSeeTableRecords([$done])
+            ->assertCountTableRecords(Project::query()->where('status', ProjectStatus::Ongoing)->count());
+
+        Livewire::test(ListProjects::class)->set('activeTab', ProjectStatus::Completed->value)
+            ->assertOk()->assertCanNotSeeTableRecords([$ongoing])
+            ->assertCountTableRecords(Project::query()->where('status', ProjectStatus::Completed)->count());
+
+        $this->get('/admin/projects?tab='.ProjectStatus::Ongoing->value)->assertOk()->assertSee('Proyek Berjalan Uji');
+    }
+
+    public function test_media_missing_alt_filter_works(): void
+    {
+        $tanpaAlt = Media::factory()->create(['alt' => null]);
+        $lengkap = Media::factory()->create(['alt' => 'Kru sedang syuting']);
+
+        Livewire::test(ListMedia::class)->filterTable('missing_alt', true)
+            ->assertOk()->assertCanSeeTableRecords([$tanpaAlt])->assertCanNotSeeTableRecords([$lengkap]);
+
+        Livewire::test(ListMedia::class)->filterTable('missing_alt', false)
+            ->assertOk()->assertCanSeeTableRecords([$lengkap])->assertCanNotSeeTableRecords([$tanpaAlt]);
+    }
 }
