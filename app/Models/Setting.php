@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\LogsContentActivity;
+use App\Support\SettingsRepository;
 use Illuminate\Database\Eloquent\Model;
 
 /** Pengaturan situs key/value (JSON). Dibaca lewat SettingsRepository / helper setting(). */
@@ -18,5 +19,11 @@ class Setting extends Model
     protected function casts(): array
     {
         return ['value' => 'json'];
+    }
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => app(SettingsRepository::class)->flush());
+        static::deleted(fn () => app(SettingsRepository::class)->flush());
     }
 }
