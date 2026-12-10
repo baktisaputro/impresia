@@ -23,7 +23,7 @@ class ListProjects extends ListRecords
         return [
             'all' => Tab::make('Semua'),
             ...collect(ProjectStatus::cases())->mapWithKeys(fn (ProjectStatus $s) => [
-                $s->value => Tab::make($s->label())->modifyQueryUsing(fn (Builder $q) => $q->where('status', $s)),
+                $s->value => Tab::make($s->label())->modifyQueryUsing(fn (Builder $query) => $query->where('status', $s)),
             ])->all(),
         ];
     }
