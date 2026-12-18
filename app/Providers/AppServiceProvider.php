@@ -42,7 +42,14 @@ class AppServiceProvider extends ServiceProvider
             $model::observe(ContentObserver::class);
         }
 
-        // Formulir kontak: 5 pesan per jam per IP (PRD §3 Contact).
-        RateLimiter::for('contact', fn (Request $request) => Limit::perHour(config('impresia.contact_rate_per_hour'))->by($request->ip()));
+        // Formulir kontak: batasi spam (per menit + per jam per IP).
+        RateLimiter::for('contact', function (Request $request) {
+            $ip = (string) $request->ip();
+
+            return [
+                Limit::perMinute(max(1, (int) config('impresia.contact_rate_per_minute', 1)))->by('m:'.$ip),
+                Limit::perHour(max(1, (int) config('impresia.contact_rate_per_hour', 3)))->by('h:'.$ip),
+            ];
+        });
     }
 }

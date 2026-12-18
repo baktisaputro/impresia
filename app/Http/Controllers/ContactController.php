@@ -38,14 +38,30 @@ class ContactController extends Controller
             return redirect()->route('contact')->with('sent', true);
         }
 
+        $allowedServices = Service::query()->visible()->ordered()->pluck('name')->all();
+        $allowedServices[] = 'Lainnya';
+
+        $noLinks = function (string $attribute, mixed $value, \Closure $fail): void {
+            $text = (string) $value;
+            if (preg_match('~https?://|www\.|\[/?url\b|<a\b~i', $text)) {
+                $fail(__('Kolom :attribute tidak boleh berisi tautan.'));
+            }
+        };
+
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:120'],
-            'company' => ['nullable', 'string', 'max:160'],
-            'email' => ['required', 'email:rfc', 'max:160'],
-            'phone' => ['nullable', 'string', 'max:40', 'regex:/^[0-9+()\s.-]{6,40}$/'],
-            'service' => ['nullable', 'string', 'max:120'],
+            'name' => ['required', 'string', 'max:120', 'regex:/^[\pL\pN\s.,\'()&\-]+$/u', $noLinks],
+            'company' => ['nullable', 'string', 'max:160', $noLinks],
+            'email' => ['required', 'email:rfc,dns', 'max:160'],
+            'phone' => ['nullable', 'string', 'max:40', 'regex:/^[0-9+()\\s.-]{6,40}$/'],
+            'service' => ['nullable', 'string', 'max:120', Rule::in($allowedServices)],
             'budget' => ['nullable', 'string', Rule::in(self::BUDGETS)],
-            'body' => ['required', 'string', 'min:10', 'max:5000'],
+            'body' => ['required', 'string', 'min:10', 'max:5000', $noLinks, function (string $attribute, mixed $value, \Closure $fail): void {
+                $text = (string) $value;
+                // Tolak pesan promosi/spam yang menyisipkan domain/tautan.
+                if (preg_match_all('~https?://|www\.|\b[\w-]+\.(com|net|org|id|io|co|xyz|site|info|biz|top|ru|cn|me|app|dev)\b~i', $text) > 0) {
+                    $fail('Pesan tidak boleh berisi tautan/promosi.');
+                }
+            }],
         ]);
 
         $this->verifyTurnstile($request);
