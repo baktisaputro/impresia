@@ -17,7 +17,7 @@ class ContactFormTest extends TestCase
     {
         parent::setUp();
         $this->seed();
-        config(['impresia.page_cache' => false]);
+        config(['impresia.page_cache' => false, 'impresia.contact_rate_per_minute' => 10]);
         RateLimiter::clear('contact');
     }
 
@@ -62,7 +62,7 @@ class ContactFormTest extends TestCase
     public function test_submissions_are_rate_limited_per_hour(): void
     {
         Mail::fake();
-        config(['impresia.contact_rate_per_hour' => 2]);
+        config(['impresia.contact_rate_per_hour' => 2, 'impresia.contact_rate_per_minute' => 10]);
 
         $this->post('/contact', $this->valid())->assertRedirect();
         $this->post('/contact', $this->valid())->assertRedirect();
