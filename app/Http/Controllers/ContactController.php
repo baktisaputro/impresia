@@ -51,7 +51,7 @@ class ContactController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120', 'regex:/^[\pL\pN\s.,\'()&\-]+$/u', $noLinks],
             'company' => ['nullable', 'string', 'max:160', $noLinks],
-            'email' => ['required', 'email:rfc,dns', 'max:160'],
+            'email' => ['required', 'email:rfc', 'max:160'],
             'phone' => ['nullable', 'string', 'max:40', 'regex:/^[0-9+()\\s.-]{6,40}$/'],
             'service' => ['nullable', 'string', 'max:120', Rule::in($allowedServices)],
             'budget' => ['nullable', 'string', Rule::in(self::BUDGETS)],
