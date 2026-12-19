@@ -92,7 +92,7 @@
                     @error('body')<p id="body-error" class="mt-1 text-sm text-[#b42318]">{{ $message }}</p>@enderror
                 </div>
                 @if ($turnstile)
-                    <div class="sm:col-span-2"><div class="cf-turnstile" data-sitekey="{{ $turnstile }}" data-language="id"></div></div>
+                    <div class="sm:col-span-2"><div class="cf-turnstile" data-sitekey="{{ $turnstile }}" data-action="contact" data-language="id"></div></div>
                 @endif
                 <div class="flex flex-wrap items-center gap-4 sm:col-span-2" x-data="{ busy: false }">
                     <button type="submit" class="btn-primary" @click="setTimeout(() => busy = true)" :disabled="busy">

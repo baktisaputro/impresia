@@ -84,23 +84,38 @@ class ContactController extends Controller
     private function verifyTurnstile(Request $request): void
     {
         $secret = config('impresia.turnstile.secret_key');
-        if (! $secret || ! config('impresia.turnstile.site_key')) {
+        $siteKey = config('impresia.turnstile.site_key');
+        $hostnames = (array) config('impresia.turnstile.hostnames', []);
+        $action = 'contact';
+
+        if (! $secret || ! $siteKey || $hostnames === []) {
             return;
         }
 
-        $ok = false;
-        try {
-            $ok = (bool) Http::asForm()->timeout(8)->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
-                'secret' => $secret,
-                'response' => (string) $request->input('cf-turnstile-response'),
-                'remoteip' => $request->ip(),
-            ])->json('success');
-        } catch (\Throwable) {
-            $ok = false;
+        $token = (string) $request->input('cf-turnstile-response');
+        $invalid = fn () => throw ValidationException::withMessages(['body' => __('Verifikasi anti-spam gagal. Muat ulang halaman lalu coba lagi.')]);
+
+        if ($token === '' || strlen($token) > 2048) {
+            $invalid();
         }
 
+        try {
+            $result = Http::asForm()->timeout(10)->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
+                'secret' => $secret,
+                'response' => $token,
+                'remoteip' => $request->ip(),
+            ])->json();
+        } catch (\Throwable) {
+            $result = null;
+        }
+
+        $ok = is_array($result)
+            && ($result['success'] ?? false) === true
+            && ($result['action'] ?? null) === $action
+            && in_array($result['hostname'] ?? null, $hostnames, true);
+
         if (! $ok) {
-            throw ValidationException::withMessages(['body' => __('Verifikasi anti-spam gagal. Muat ulang halaman lalu coba lagi.')]);
+            $invalid();
         }
     }
 }
