@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export APP=$HOME/impresia
+    - /bin/rsync -a --exclude=.git --exclude=.env --exclude=storage/ --exclude=vendor/ --exclude=node_modules/ ./ $APP/
