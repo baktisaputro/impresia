@@ -1,6 +1,11 @@
 <?php
 
 return [
+    // Hanya layani konten pada host resmi; host lain di-redirect 301 ke canonical.
+    'allowed_hosts' => array_values(array_filter(array_map('trim', array_merge(
+        explode(',', (string) env('ALLOWED_HOSTS', 'cvimpresia.com,www.cvimpresia.com')),
+        app()->isProduction() ? [] : ['localhost', '127.0.0.1'],
+    )))),
     // Cache HTML halaman publik (dikosongkan otomatis saat konten disimpan). Matikan saat mengembangkan tampilan.
     'page_cache' => (bool) env('PAGE_CACHE', true),
     'contact_notify_email' => env('CONTACT_NOTIFY_EMAIL'),
